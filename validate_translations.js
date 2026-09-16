@@ -1,7 +1,7 @@
 
 try {
     const fs = require('fs');
-    const content = fs.readFileSync('d:/portfolio/translations.js', 'utf8');
+    const content = fs.readFileSync(__dirname + '/translations.js', 'utf8');
     // Mock window
     const window = {};
     eval(content);
