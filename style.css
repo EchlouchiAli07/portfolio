@@ -17,11 +17,11 @@
     --accent-dark: #0891b2;
 
     /* Backgrounds */
-    --dark-bg: #09090b;
-    --dark-card: #18181b;
-    --dark-card-hover: #1f1f23;
-    --dark-border: #27272a;
-    --dark-hover: #2d2d31;
+    --dark-bg: #0a0a12;
+    --dark-card: rgba(255, 255, 255, 0.04);
+    --dark-card-hover: rgba(255, 255, 255, 0.08);
+    --dark-border: rgba(255, 255, 255, 0.08);
+    --dark-hover: rgba(255, 255, 255, 0.1);
 
     /* Text */
     --text-primary: #fafafa;
@@ -34,13 +34,13 @@
     --gradient-accent: linear-gradient(135deg, #06b6d4, #3b82f6);
     --gradient-mixed: linear-gradient(135deg, #6366f1, #06b6d4);
     --gradient-warm: linear-gradient(135deg, #f59e0b, #ef4444);
-    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent);
+    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.2), transparent);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 50px rgba(99, 102, 241, 0.2);
     --shadow-card: 0 0 0 1px var(--dark-border);
 
     /* Spacing */
@@ -66,11 +66,11 @@
 
 /* Light Theme */
 [data-theme="light"] {
-    --dark-bg: #fafafa;
-    --dark-card: #ffffff;
-    --dark-card-hover: #f4f4f5;
-    --dark-border: #e4e4e7;
-    --dark-hover: #f4f4f5;
+    --dark-bg: #f0f2f5;
+    --dark-card: rgba(255, 255, 255, 0.6);
+    --dark-card-hover: rgba(255, 255, 255, 0.8);
+    --dark-border: rgba(255, 255, 255, 0.5);
+    --dark-hover: rgba(255, 255, 255, 0.7);
     --text-primary: #09090b;
     --text-secondary: #52525b;
     --text-muted: #71717a;
@@ -419,8 +419,9 @@ section:nth-child(even) {
     right: 0;
     bottom: 0;
     background:
-        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 60% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
     pointer-events: none;
 }
 
@@ -575,7 +576,7 @@ section:nth-child(even) {
     position: absolute;
     inset: -20px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(6, 182, 212, 0.08) 50%, transparent 70%);
     animation: glowPulse 4s ease-in-out infinite;
 }
 
@@ -606,8 +607,8 @@ section:nth-child(even) {
 }
 
 .avatar img {
-    width: 98%;
-    height: 107%;
+    width: 100%;
+    height: 106%;
     object-fit: cover;
 }
 
@@ -723,6 +724,8 @@ section:nth-child(even) {
     gap: 16px;
     padding: 16px 20px;
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
@@ -803,6 +806,8 @@ section:nth-child(even) {
 
 .project-card {
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-lg);
     padding: var(--spacing-md);
@@ -944,6 +949,8 @@ section:nth-child(even) {
     display: flex;
     gap: 0;
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -1128,6 +1135,8 @@ section:nth-child(even) {
     gap: 16px;
     padding: 16px 20px;
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
@@ -1290,6 +1299,8 @@ section:nth-child(even) {
     gap: 8px;
     padding: 8px 16px;
     background: var(--dark-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-full);
     font-size: 0.82rem;
@@ -1342,6 +1353,8 @@ section:nth-child(even) {
     gap: 16px;
     padding: 14px 16px;
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
@@ -1419,6 +1432,8 @@ section:nth-child(even) {
     gap: 14px;
     padding: 14px 16px;
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
@@ -1494,6 +1509,8 @@ section:nth-child(even) {
 
 .timeline-content {
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
@@ -1569,6 +1586,8 @@ section:nth-child(even) {
 
 .contact-card {
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-lg);
     padding: var(--spacing-md);
@@ -2037,6 +2056,8 @@ footer {
 
 .pro-skill-card {
     background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-lg);
     padding: 30px;
@@ -2076,4 +2097,126 @@ footer {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+/* ============================================
+   GLASSMORPHISM PREMIUM ENHANCEMENTS
+   ============================================ */
+
+/* Animated gradient orbs in background */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(16, 185, 129, 0.06) 0%, transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 30%);
+    animation: gradientShift 20s ease-in-out infinite alternate;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes gradientShift {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(2%, -2%) rotate(2deg);
+    }
+
+    66% {
+        transform: translate(-1%, 1%) rotate(-1deg);
+    }
+
+    100% {
+        transform: translate(1%, -1%) rotate(1deg);
+    }
+}
+
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(16, 185, 129, 0.04) 0%, transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 30%);
+}
+
+/* Glass hover glow effect on cards */
+.project-card:hover,
+.experience-card:hover,
+.focus-card:hover,
+.certification-item:hover,
+.pro-skill-card:hover,
+.lang-card:hover,
+.os-card:hover,
+.timeline-content:hover {
+    background: var(--dark-card-hover);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle glass shimmer on status bar */
+.status-bar {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.status-item {
+    background: var(--dark-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Glass floating icons */
+.floating-icon {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Enhanced tag glassmorphism */
+.tag {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Glassmorphism on floating controls */
+.lang-btn,
+.theme-toggle {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Enhanced scroll-top button */
+.scroll-top {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: var(--dark-card);
+}
+
+/* Frosted glass dropdown */
+.lang-dropdown {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--dark-card);
+}
+
+/* Toast glassmorphism */
+.toast {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--dark-card);
+}
+
+/* Light theme card hover adjustments */
+[data-theme="light"] .project-card:hover,
+[data-theme="light"] .experience-card:hover,
+[data-theme="light"] .focus-card:hover,
+[data-theme="light"] .certification-item:hover,
+[data-theme="light"] .pro-skill-card:hover,
+[data-theme="light"] .lang-card:hover,
+[data-theme="light"] .os-card:hover,
+[data-theme="light"] .timeline-content:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
