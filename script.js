@@ -103,7 +103,8 @@ function updateThemeIcon(theme) {
 // 4. MOBILE MENU
 window.toggleMobileMenu = function () {
     const navLinks = document.querySelector('.nav-links');
-    const mobileMenuIcon = document.querySelector('.mobile-menu i');
+    const mobileBtn = document.querySelector('.mobile-menu');
+    const mobileMenuIcon = mobileBtn?.querySelector('i');
 
     if (!navLinks) return;
 
@@ -113,7 +114,10 @@ window.toggleMobileMenu = function () {
     if (mobileMenuIcon) {
         mobileMenuIcon.className = isActive ? 'fas fa-times' : 'fas fa-bars';
     }
-    console.log("Mobile menu toggled. Active:", isActive);
+    if (mobileBtn) {
+        mobileBtn.setAttribute('aria-expanded', String(isActive));
+        mobileBtn.setAttribute('aria-label', isActive ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
 };
 
 function initMobileMenu() {
@@ -132,10 +136,28 @@ function initMobileMenu() {
 // 5. SCROLL EFFECTS
 function initScrollEffects() {
     const header = document.querySelector('header');
-    window.addEventListener('scroll', function () {
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    function onScroll() {
         if (window.scrollY > 50) header?.classList.add('scrolled');
         else header?.classList.remove('scrolled');
-    });
+
+        // Scrollspy: highlight the link of the section currently in view
+        const pos = window.scrollY + 120;
+        let currentId = '';
+        for (const section of sections) {
+            if (section.offsetTop <= pos) currentId = section.id;
+        }
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     // Smooth Scroll for Anchors
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

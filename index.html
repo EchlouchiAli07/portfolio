@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
 
-<he <meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
@@ -55,9 +56,27 @@
         <!-- Particles Background -->
         <div id="particles-js"></div>
 
-        <header class="floating-controls">
-            <div class="container">
-                <div class="controls-wrapper">
+        <header class="navbar">
+            <div class="container nav-container">
+                <!-- Brand -->
+                <a href="#home" class="nav-brand" aria-label="Ali Echlouchi - Accueil">
+                    <span class="brand-mark">&lt;AE/&gt;</span>
+                </a>
+
+                <!-- Navigation Links -->
+                <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+                    <a href="#home" data-i18n="nav_home">Accueil</a>
+                    <a href="#about" data-i18n="nav_about">À propos</a>
+                    <a href="#education" data-i18n="nav_education">Formation</a>
+                    <a href="#projects" data-i18n="nav_projects">Projets</a>
+                    <a href="#experience" data-i18n="nav_experience">Expérience</a>
+                    <a href="#certifications" data-i18n="nav_certifications">Certifications</a>
+                    <a href="#skills" data-i18n="nav_skills">Compétences</a>
+                    <a href="#contact" data-i18n="nav_contact">Contact</a>
+                </nav>
+
+                <!-- Right-side Controls -->
+                <div class="nav-actions">
                     <!-- Language Switcher -->
                     <div class="language-switcher">
                         <button class="lang-btn" aria-label="Switch Language"
@@ -75,6 +94,12 @@
 
                     <button class="theme-toggle" aria-label="Toggle theme" onclick="window.toggleTheme()">
                         <i class="fas fa-sun"></i>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false"
+                        onclick="window.toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
                     </button>
                 </div>
             </div>
@@ -1038,8 +1063,6 @@
         </button>
 
         <!-- Particles.js -->
-        <div id="particles-js"
-            style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;"></div>
         <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
         <!-- Custom JavaScript -->
