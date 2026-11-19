@@ -1,10 +1,8 @@
-# Node modules
+# Node modules (les lockfiles package-lock.json sont volontairement versionnés)
 node_modules/
-package-lock.json
 
 # Backend dependencies
 portfolio-backend/node_modules/
-portfolio-backend/package-lock.json
 portfolio-backend/.env
 
 # OS Files

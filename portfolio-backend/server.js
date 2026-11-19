@@ -5,13 +5,69 @@
 
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 require('dotenv').config();
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+// Derrière un proxy (Render, Railway, Netlify functions…), nécessaire pour le rate-limit par IP
+app.set('trust proxy', 1);
+
+// ============================================
+// SÉCURITÉ
+// ============================================
+
+// En-têtes de sécurité HTTP
+app.use(helmet());
+
+// CORS : n'autoriser que les origines connues (définies dans .env, séparées par des virgules)
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Autorise les requêtes sans origine (curl, apps mobiles) et les origines whitelistées.
+    // Si aucune origine n'est configurée, on reste permissif (utile en développement).
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origine non autorisée par la politique CORS'));
+  },
+  methods: ['POST', 'GET'],
+}));
+
+// Limite la taille du corps des requêtes
+app.use(express.json({ limit: '10kb' }));
+
+// Anti-spam : max 5 envois par IP toutes les 15 minutes
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Trop de messages envoyés. Réessayez dans quelques minutes.'
+  }
+});
+
+// ============================================
+// UTILITAIRES
+// ============================================
+
+// Échappe le HTML pour éviter toute injection dans l'email
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 // ============================================
 // CONFIGURER NODEMAILER (Gmail)
@@ -34,17 +90,23 @@ app.get('/', (req, res) => {
 });
 
 // POST /api/contact → Envoie un email
-app.post('/api/contact', async (req, res) => {
+app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
+    let { name, email, subject, message } = req.body;
 
-    // Validation
+    // Validation présence
     if (!name || !email || !subject || !message) {
       return res.status(400).json({
         success: false,
         message: 'Tous les champs sont obligatoires.'
       });
     }
+
+    // Normalisation + limites de longueur
+    name = String(name).trim().slice(0, 100);
+    email = String(email).trim().slice(0, 150);
+    subject = String(subject).trim().slice(0, 150);
+    message = String(message).trim().slice(0, 5000);
 
     // Validation email basique
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -55,7 +117,7 @@ app.post('/api/contact', async (req, res) => {
       });
     }
 
-    // Email envoyé à Ali
+    // Email envoyé à Ali (toutes les valeurs utilisateur sont échappées)
     const mailOptions = {
       from: `"Portfolio Contact" <${process.env.GMAIL_USER}>`,
       to: process.env.EMAIL_TO,
@@ -69,20 +131,20 @@ app.post('/api/contact', async (req, res) => {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 8px; font-weight: bold; color: #555; width: 100px;">Nom :</td>
-              <td style="padding: 8px; color: #333;">${name}</td>
+              <td style="padding: 8px; color: #333;">${escapeHtml(name)}</td>
             </tr>
             <tr style="background: #f9f9f9;">
               <td style="padding: 8px; font-weight: bold; color: #555;">Email :</td>
-              <td style="padding: 8px;"><a href="mailto:${email}" style="color: #6366f1;">${email}</a></td>
+              <td style="padding: 8px;"><a href="mailto:${escapeHtml(email)}" style="color: #6366f1;">${escapeHtml(email)}</a></td>
             </tr>
             <tr>
               <td style="padding: 8px; font-weight: bold; color: #555;">Sujet :</td>
-              <td style="padding: 8px; color: #333;">${subject}</td>
+              <td style="padding: 8px; color: #333;">${escapeHtml(subject)}</td>
             </tr>
           </table>
           <div style="margin-top: 20px; padding: 15px; background: #f5f3ff; border-left: 4px solid #6366f1; border-radius: 4px;">
             <p style="font-weight: bold; color: #555; margin: 0 0 8px 0;">Message :</p>
-            <p style="color: #333; margin: 0; white-space: pre-wrap;">${message}</p>
+            <p style="color: #333; margin: 0; white-space: pre-wrap;">${escapeHtml(message)}</p>
           </div>
           <p style="margin-top: 20px; font-size: 12px; color: #999; text-align: center;">
             Message reçu via le formulaire de contact de ton portfolio.
