@@ -4,22 +4,30 @@ Portfolio moderne et intelligent d'Ali Echlouchi, étudiant en Master IS2IA (Ing
 
 ## ✨ Fonctionnalités
 
-- 🎨 **Design Premium** : Interface moderne avec dark/light mode
-- 🌊 **Animations Fluides** : Particules interactives, fade-in au scroll, typing effect
-- 📱 **Responsive** : Optimisé pour mobile, tablette et desktop
-- 🎯 **SEO Optimisé** : Meta tags, Open Graph, structure sémantique
-- 📧 **Formulaire de Contact** : Intégration Formspree (sans backend)
-- ⚡ **Performance** : Chargement rapide, animations optimisées
-- 🎭 **Thème Toggle** : Basculer entre mode sombre et clair
+- 🎬 **Animations pro** : préchargement, révélation lettre par lettre, phrase révélée mot à mot au défilement, parallaxe, défilement fluide (Lenis)
+- 🧠 **Champ neuronal** interactif en fond du hero (canvas, réagit à la souris)
+- ↔️ **Projets en défilement horizontal** épinglé (desktop), grille sur mobile
+- ⌨️ **Palette de commandes** (`Ctrl/⌘ + K`) à la place d'une navbar : sections, thème, langue, CV, email
+- 🤖 **Assistant IA** (Claude) qui répond aux questions sur le parcours, avec réponses intégrées hors ligne
+- 🌍 **4 langues** : FR, EN, ES, AR (mise en page RTL)
+- 🌗 Thème sombre / clair, curseur et boutons magnétiques, accessibilité (`prefers-reduced-motion`, clavier)
+- 📧 Formulaire de contact : backend Gmail, repli automatique sur Formspree
 
 ## 🛠️ Technologies Utilisées
 
-- **HTML5** : Structure sémantique
-- **CSS3** : Design system moderne avec variables CSS
-- **JavaScript** : Vanilla JS (Intersection Observer, Fetch API)
-- **Particles.js** : Fond animé interactif
-- **Font Awesome** : Icônes
-- **Google Fonts** : Typographie Inter
+- **HTML / CSS / JavaScript** sans framework ni build
+- **GSAP 3 + ScrollTrigger** (animations), **Lenis** (défilement fluide)
+- **Fonts** : Geist, Geist Mono, Instrument Serif, IBM Plex Sans Arabic
+- **Backend** (`portfolio-backend/`) : Express, Nodemailer, Helmet, rate-limit, SDK Anthropic
+
+## 🤖 Activer l'assistant IA
+
+1. Créer une clé API sur [platform.claude.com](https://platform.claude.com)
+2. Dans `portfolio-backend/.env` (voir `.env.example`) : `ANTHROPIC_API_KEY=...`
+3. Optionnel : `ANTHROPIC_MODEL=claude-haiku-5-5` pour un coût bien plus faible (défaut : `claude-opus-5-5`)
+4. Le contenu que l'assistant connaît est dans `portfolio-backend/profile.js` — à mettre à jour avec le site
+
+Sans clé, le widget fonctionne quand même avec des réponses courtes intégrées.
 
 ## 📂 Structure du Projet
 

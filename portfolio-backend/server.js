@@ -9,6 +9,13 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 require('dotenv').config();
+const AnthropicModule = require('@anthropic-ai/sdk');
+const { SYSTEM_PROMPT } = require('./profile');
+
+const Anthropic = AnthropicModule.default || AnthropicModule;
+// Le SDK lit ANTHROPIC_API_KEY dans l'environnement.
+const anthropic = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+const CHAT_MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 
 const app = express();
 
@@ -168,6 +175,78 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       success: false,
       message: 'Erreur lors de l\'envoi. Veuillez réessayer.'
     });
+  }
+});
+
+// ============================================
+// POST /api/chat → Assistant IA du portfolio (Claude)
+// ============================================
+const chatLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Trop de questions en peu de temps. Réessayez dans quelques minutes.' }
+});
+
+const MAX_TURNS = 12;
+const MAX_CHARS = 1000;
+
+// Ne garde qu'un historique propre : rôles user/assistant, texte court, premier message = user.
+function sanitizeHistory(raw) {
+  if (!Array.isArray(raw)) return null;
+  const messages = raw
+    .slice(-MAX_TURNS)
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .map(m => ({ role: m.role, content: m.content.trim().slice(0, MAX_CHARS) }))
+    .filter(m => m.content.length > 0);
+  while (messages.length && messages[0].role !== 'user') messages.shift();
+  if (!messages.length || messages[messages.length - 1].role !== 'user') return null;
+  return messages;
+}
+
+app.post('/api/chat', chatLimiter, async (req, res) => {
+  if (!anthropic) {
+    return res.status(503).json({ success: false, message: 'Assistant IA non configuré.' });
+  }
+
+  const messages = sanitizeHistory(req.body && req.body.messages);
+  if (!messages) {
+    return res.status(400).json({ success: false, message: 'Conversation invalide.' });
+  }
+
+  try {
+    const response = await anthropic.beta.messages.create({
+      model: CHAT_MODEL,
+      max_tokens: 2048,                       // plafond de coût : réponses courtes attendues
+      output_config: { effort: 'low' },       // conversation simple : effort bas
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',                   // relance automatique sur un autre modèle en cas de refus
+      system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
+      messages
+    });
+
+    if (response.stop_reason === 'refusal') {
+      return res.json({ success: true, reply: "Je ne peux pas répondre à cette question. N'hésitez pas à écrire directement à Ali : chlouchiali3@gmail.com" });
+    }
+
+    const reply = response.content
+      .filter(block => block.type === 'text')
+      .map(block => block.text)
+      .join('\n')
+      .trim();
+
+    res.json({ success: true, reply: reply || "Je n'ai pas de réponse pour le moment." });
+  } catch (error) {
+    if (error instanceof Anthropic.RateLimitError) {
+      return res.status(429).json({ success: false, message: 'Assistant très sollicité, réessayez dans un instant.' });
+    }
+    if (error instanceof Anthropic.APIError) {
+      console.error(`❌ Erreur API Claude ${error.status}:`, error.message);
+    } else {
+      console.error('❌ Erreur assistant IA:', error.message);
+    }
+    res.status(502).json({ success: false, message: "L'assistant est indisponible pour le moment." });
   }
 });
 
