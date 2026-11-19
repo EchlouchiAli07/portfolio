@@ -18,7 +18,7 @@
     const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-    const CV_URL = 'cv/cv ats.pdf';
+    const CV_URL = 'assets/docs/Ali-Echlouchi-CV.pdf';
     const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
     const API_URL = IS_LOCAL ? 'http://localhost:3001' : 'https://portfolio-ali-backend.onrender.com';
     const FORMSPREE_URL = 'https://formspree.io/f/xpqjqqgg';

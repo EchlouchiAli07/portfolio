@@ -28,7 +28,7 @@
     <meta property="og:title" content="Ali Echlouchi — Ingénieur IA & Full-Stack">
     <meta property="og:description" content="Machine Learning, NLP, LLM et plateformes full-stack. Master IS2IA, Fès.">
     <meta property="og:url" content="https://echlouchi-ali.netlify.app">
-    <meta property="og:image" content="https://echlouchi-ali.netlify.app/img/ali-echlouchi.jpg">
+    <meta property="og:image" content="https://echlouchi-ali.netlify.app/assets/img/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon"
@@ -40,7 +40,7 @@
         href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
@@ -139,7 +139,10 @@
 
                 <div class="hero__visual" data-hero-photo>
                     <div class="portrait">
-                        <img src="img/portrait-professionnel (1).png" alt="Portrait d'Ali Echlouchi" width="520" height="640" fetchpriority="high">
+                        <picture>
+                            <source srcset="assets/img/portrait.webp" type="image/webp">
+                            <img src="assets/img/portrait.jpg" alt="Portrait d'Ali Echlouchi" width="960" height="1088" fetchpriority="high">
+                        </picture>
                         <div class="portrait__shade"></div>
                     </div>
                     <div class="hero__tag hero__tag--a mono"><i class="fa-solid fa-brain"></i> ML · NLP · LLM</div>
@@ -177,7 +180,7 @@
                     <div class="about__copy" data-reveal>
                         <p data-i18n="about_p1">Actuellement en <strong>Master IS2IA</strong> (Ingénierie des Systèmes d'Information et Intelligence Artificielle) à Fès, je combine rigueur technique et sens du produit.</p>
                         <p data-i18n="about_p2">De l'algorithme de triage d'un hôpital à l'ERP d'un e-commerçant, j'aime livrer des systèmes complets : données, modèles, API et interfaces.</p>
-                        <a href="cv/cv ats.pdf" class="link-arrow" download data-magnetic>
+                        <a href="assets/docs/Ali-Echlouchi-CV.pdf" class="link-arrow" download data-magnetic>
                             <i class="fa-solid fa-arrow-down-long"></i> <span data-i18n="btn_cv">Télécharger le CV</span>
                         </a>
                     </div>
@@ -228,7 +231,7 @@
                 <div class="xp">
                     <article class="xp__item" data-reveal>
                         <aside class="xp__meta">
-                            <div class="xp__logo"><img src="img/chu.png" alt="CHU Hassan II" loading="lazy"></div>
+                            <div class="xp__logo"><img src="assets/img/logos/chu-hassan-ii.png" alt="CHU Hassan II" loading="lazy"></div>
                             <span class="xp__date mono" data-i18n="exp1_date">Mai — Août 2025</span>
                             <span class="xp__loc mono" data-i18n="exp_loc">Fès, Maroc</span>
                             <span class="chip chip--accent" data-i18n="exp1_badge">Stage PFE</span>
@@ -251,7 +254,7 @@
 
                     <article class="xp__item" data-reveal>
                         <aside class="xp__meta">
-                            <div class="xp__logo"><img src="img/businesspartner.png" alt="Business Partners SARL" loading="lazy"></div>
+                            <div class="xp__logo"><img src="assets/img/logos/business-partners.png" alt="Business Partners SARL" loading="lazy"></div>
                             <span class="xp__date mono" data-i18n="exp2_date">Juin — Juillet 2026</span>
                             <span class="xp__loc mono" data-i18n="exp_loc">Fès, Maroc</span>
                             <span class="chip" data-i18n="exp2_badge">Stage</span>
@@ -459,17 +462,17 @@
                 </header>
 
                 <ul class="cert-list" data-reveal-stagger>
-                    <li><a href="certif/ibm (1).pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/ibm-data-analysis-python.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">IBM</span><span class="cert__name">Data Analysis with Python</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="certif/Coursera 5JSCO8KR0XC3 (1).pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/microsoft-computer-vision-azure.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">Microsoft</span><span class="cert__name">Computer Vision with Azure</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="certif/EthicalHackerUpdate20251125-30-rbkb2s_compressed.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/cisco-ethical-hacker.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">Cisco</span><span class="cert__name">Ethical Hacker</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="certif/cert.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/cisco-ndg-linux-essentials.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">Cisco · NDG</span><span class="cert__name">Linux Essentials</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="certif/IntrotoIoTUpdate20251125-30-maxncn.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/cisco-introduction-iot.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">Cisco</span><span class="cert__name" data-i18n="cert_iot">Introduction à l'IoT</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="certif/CEssentials1Update20251125-30-ily8w2_compressed.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                    <li><a href="assets/docs/certifications/cisco-cpp-essentials-1.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
                         <span class="cert__issuer mono">Cisco</span><span class="cert__name">C++ Essentials I</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
                 </ul>
             </div>
@@ -499,7 +502,7 @@
                         <div class="socials">
                             <a href="https://linkedin.com/in/echlouchi-ali/" target="_blank" rel="noopener" class="social" data-magnetic aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
                             <a href="https://github.com/EchlouchiAli07" target="_blank" rel="noopener" class="social" data-magnetic aria-label="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
-                            <a href="cv/cv ats.pdf" download class="social" data-magnetic><i class="fa-solid fa-file-arrow-down"></i><span>CV</span></a>
+                            <a href="assets/docs/Ali-Echlouchi-CV.pdf" download class="social" data-magnetic><i class="fa-solid fa-file-arrow-down"></i><span>CV</span></a>
                         </div>
                     </div>
 
@@ -583,8 +586,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>

@@ -1,9 +1,12 @@
 # Node modules (les lockfiles package-lock.json sont volontairement versionnés)
 node_modules/
 
-# Backend dependencies
-portfolio-backend/node_modules/
-portfolio-backend/.env
+# Backend : dépendances et secrets
+backend/node_modules/
+backend/.env
+
+# Outils locaux (config de l'assistant de code)
+.claude/
 
 # OS Files
 .DS_Store
