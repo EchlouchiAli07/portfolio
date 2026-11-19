@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ali Echlouchi — Ingénieur IA &amp; Full-Stack</title>
+    <meta name="description"
+        content="Portfolio d'Ali Echlouchi, étudiant-ingénieur en Master IS2IA à Fès. Machine Learning, NLP, intégration de LLM et développement full-stack.">
+    <meta name="author" content="Ali Echlouchi">
+    <meta name="theme-color" content="#0b0b0d">
+    <script>
+        // Thème + langue appliqués avant le rendu pour éviter tout flash
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+                var l = localStorage.getItem('language');
+                if (l) { d.setAttribute('lang', l); if (l === 'ar') d.setAttribute('dir', 'rtl'); }
+            } catch (e) { }
+        })();
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ali Echlouchi — Ingénieur IA & Full-Stack">
+    <meta property="og:description" content="Machine Learning, NLP, LLM et plateformes full-stack. Master IS2IA, Fès.">
+    <meta property="og:url" content="https://echlouchi-ali.netlify.app">
+    <meta property="og:image" content="https://echlouchi-ali.netlify.app/assets/img/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%238f7dff'>AE</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <!-- ========== PRELOADER ========== -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <div class="loader__name"><span>Ali</span><span>Echlouchi</span></div>
+            <div class="loader__bar"><span></span></div>
+            <div class="loader__count mono"><span class="loader__num">0</span>%</div>
+        </div>
+    </div>
+
+    <!-- Grain + cursor -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+    <!-- ========== CORNER CHROME (pas de navbar) ========== -->
+    <a href="#home" class="corner corner--tl monogram" aria-label="Ali Echlouchi">
+        <span class="monogram__mark">AE</span>
+        <span class="monogram__status"><span class="pulse"></span><span data-i18n="ui_available">Disponible pour un stage / emploi</span></span>
+    </a>
+
+    <div class="corner corner--tr controls">
+        <button class="ctrl ctrl--cmd" type="button" data-open-cmd aria-label="Ouvrir la palette de commandes">
+            <span data-i18n="ui_menu">Explorer</span>
+            <kbd class="mono"><span class="kbd-mod">Ctrl</span>K</kbd>
+        </button>
+        <div class="lang">
+            <button class="ctrl ctrl--icon" type="button" data-lang-toggle aria-haspopup="true" aria-expanded="false" aria-label="Langue">
+                <span class="mono current-lang">FR</span>
+            </button>
+            <div class="lang__menu" role="menu">
+                <button type="button" role="menuitem" data-lang="fr">Français</button>
+                <button type="button" role="menuitem" data-lang="en">English</button>
+                <button type="button" role="menuitem" data-lang="es">Español</button>
+                <button type="button" role="menuitem" data-lang="ar">العربية</button>
+            </div>
+        </div>
+        <button class="ctrl ctrl--icon" type="button" data-theme-toggle aria-label="Changer de thème">
+            <i class="fa-solid fa-sun theme-icon"></i>
+        </button>
+    </div>
+
+    <!-- Section progress rail -->
+    <nav class="rail" aria-label="Progression">
+        <ol>
+            <li><a href="#home" data-rail><span class="rail__label" data-i18n="nav_home">Accueil</span></a></li>
+            <li><a href="#about" data-rail><span class="rail__label" data-i18n="nav_about">À propos</span></a></li>
+            <li><a href="#experience" data-rail><span class="rail__label" data-i18n="nav_experience">Expérience</span></a></li>
+            <li><a href="#projects" data-rail><span class="rail__label" data-i18n="nav_projects">Projets</span></a></li>
+            <li><a href="#education" data-rail><span class="rail__label" data-i18n="nav_education">Formation</span></a></li>
+            <li><a href="#skills" data-rail><span class="rail__label" data-i18n="nav_skills">Compétences</span></a></li>
+            <li><a href="#certifications" data-rail><span class="rail__label" data-i18n="nav_certs">Certifications</span></a></li>
+            <li><a href="#contact" data-rail><span class="rail__label" data-i18n="nav_contact">Contact</span></a></li>
+        </ol>
+        <div class="rail__count mono"><span class="rail__current">01</span> / 08</div>
+    </nav>
+
+    <main id="main">
+        <!-- ========== HERO ========== -->
+        <section id="home" class="hero" data-section>
+            <canvas class="hero__canvas" aria-hidden="true"></canvas>
+            <div class="hero__glow" aria-hidden="true"></div>
+
+            <div class="wrap hero__grid">
+                <div class="hero__text">
+                    <p class="eyebrow mono hero__kicker" data-hero-fade>
+                        <span class="eyebrow__line"></span><span data-i18n="hero_kicker">Étudiant-ingénieur · Master IS2IA</span>
+                    </p>
+
+                    <h1 class="hero__title" aria-label="Ali Echlouchi">
+                        <span class="line"><span class="split-chars">Ali</span></span>
+                        <span class="line"><span class="split-chars serif-italic">Echlouchi</span></span>
+                    </h1>
+
+                    <p class="hero__rotator" data-hero-fade>
+                        <span data-i18n="hero_rotate_prefix">Spécialisé en</span>
+                        <span class="rotator" aria-live="polite"><span class="rotator__word">Machine Learning</span></span>
+                    </p>
+
+                    <p class="hero__lead" data-hero-fade data-i18n="hero_lead">Je conçois des solutions d'IA appliquée et des plateformes full-stack qui résolvent des problèmes réels — du modèle jusqu'à l'interface.</p>
+
+                    <div class="hero__ctas" data-hero-fade>
+                        <a href="#projects" class="btn btn--primary" data-magnetic>
+                            <span class="btn__text" data-i18n="btn_projects">Voir mes projets</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button type="button" class="btn btn--ghost" data-magnetic data-open-ai>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span class="btn__text" data-i18n="btn_ask_ai">Interroger mon IA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero__visual" data-hero-photo>
+                    <div class="portrait">
+                        <picture>
+                            <source srcset="assets/img/portrait.webp" type="image/webp">
+                            <img src="assets/img/portrait.jpg" alt="Portrait d'Ali Echlouchi" width="960" height="1088" fetchpriority="high">
+                        </picture>
+                        <div class="portrait__shade"></div>
+                    </div>
+                    <div class="hero__tag hero__tag--a mono"><i class="fa-solid fa-brain"></i> ML · NLP · LLM</div>
+                    <div class="hero__tag hero__tag--b mono"><i class="fa-solid fa-code"></i> Next.js · NestJS · FastAPI</div>
+                </div>
+            </div>
+
+            <div class="wrap hero__foot mono" data-hero-fade>
+                <span><i class="fa-solid fa-location-dot"></i> Fès, Maroc · 34.03°N 5.00°W</span>
+                <span><span data-i18n="ui_local_time">Heure locale</span> <span class="clock">--:--</span></span>
+                <a href="#about" class="scroll-cue"><span data-i18n="ui_scroll">Défiler</span><span class="scroll-cue__line"></span></a>
+            </div>
+        </section>
+
+        <!-- ========== MARQUEE ========== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track">
+                <span>Machine Learning</span><i>✦</i><span>NLP</span><i>✦</i><span>LLM</span><i>✦</i><span>CamemBERT</span><i>✦</i>
+                <span>Next.js</span><i>✦</i><span>NestJS</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PostgreSQL</span><i>✦</i>
+                <span>React 19</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Supabase</span><i>✦</i><span>Spark</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- ========== ABOUT ========== -->
+        <section id="about" class="section about" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">01</span>
+                    <h2 class="section__title" data-i18n="s_about">À propos</h2>
+                </header>
+
+                <p class="statement" data-statement data-i18n="about_statement">Je fusionne l'intelligence artificielle et le développement web moderne pour transformer des problèmes complexes en produits simples, rapides et utiles.</p>
+
+                <div class="about__cols">
+                    <div class="about__copy" data-reveal>
+                        <p data-i18n="about_p1">Actuellement en <strong>Master IS2IA</strong> (Ingénierie des Systèmes d'Information et Intelligence Artificielle) à Fès, je combine rigueur technique et sens du produit.</p>
+                        <p data-i18n="about_p2">De l'algorithme de triage d'un hôpital à l'ERP d'un e-commerçant, j'aime livrer des systèmes complets : données, modèles, API et interfaces.</p>
+                        <a href="assets/docs/Ali-Echlouchi-CV.pdf" class="link-arrow" download data-magnetic>
+                            <i class="fa-solid fa-arrow-down-long"></i> <span data-i18n="btn_cv">Télécharger le CV</span>
+                        </a>
+                    </div>
+
+                    <ul class="focus" data-reveal-stagger>
+                        <li class="focus__item">
+                            <span class="focus__num mono">A</span>
+                            <div>
+                                <h3 data-i18n="focus_ai_t">Intelligence artificielle</h3>
+                                <p data-i18n="focus_ai_d">Machine Learning, NLP, LLM</p>
+                            </div>
+                        </li>
+                        <li class="focus__item">
+                            <span class="focus__num mono">B</span>
+                            <div>
+                                <h3 data-i18n="focus_dev_t">Développement</h3>
+                                <p data-i18n="focus_dev_d">Web &amp; mobile full-stack</p>
+                            </div>
+                        </li>
+                        <li class="focus__item">
+                            <span class="focus__num mono">C</span>
+                            <div>
+                                <h3 data-i18n="focus_data_t">Data</h3>
+                                <p data-i18n="focus_data_d">Analyse, Big Data, visualisation</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <dl class="stats" data-reveal-stagger>
+                    <div class="stat"><dt class="stat__num" data-count="3">0</dt><dd data-i18n="stat_projects">Projets académiques</dd></div>
+                    <div class="stat"><dt class="stat__num" data-count="2">0</dt><dd data-i18n="stat_internships">Stages professionnels</dd></div>
+                    <div class="stat"><dt class="stat__num" data-count="6">0</dt><dd data-i18n="stat_certs">Certifications</dd></div>
+                    <div class="stat"><dt class="stat__num" data-count="3">0</dt><dd data-i18n="stat_langs">Langues parlées</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ========== EXPERIENCE ========== -->
+        <section id="experience" class="section experience" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">02</span>
+                    <h2 class="section__title" data-i18n="s_experience">Expérience</h2>
+                    <p class="section__intro" data-i18n="exp_intro">Deux stages, deux produits livrés en conditions réelles.</p>
+                </header>
+
+                <div class="xp">
+                    <article class="xp__item" data-reveal>
+                        <aside class="xp__meta">
+                            <div class="xp__logo"><img src="assets/img/logos/chu-hassan-ii.png" alt="CHU Hassan II" loading="lazy"></div>
+                            <span class="xp__date mono" data-i18n="exp1_date">Mai — Août 2025</span>
+                            <span class="xp__loc mono" data-i18n="exp_loc">Fès, Maroc</span>
+                            <span class="chip chip--accent" data-i18n="exp1_badge">Stage PFE</span>
+                        </aside>
+                        <div class="xp__body">
+                            <h3 class="xp__role" data-i18n="exp1_role">Développeur Full-Stack &amp; IA</h3>
+                            <p class="xp__company" data-i18n="exp1_company">Centre Hospitalo-Universitaire Hassan II</p>
+                            <p class="xp__desc" data-i18n="exp1_desc">Plateforme clinique intelligente multi-rôles : scoring d'urgence pour le triage préventif, cinq tableaux de bord spécialisés, audit des mutuelles et architecture JWT stateless avec notifications temps réel.</p>
+                            <ul class="xp__list">
+                                <li data-i18n="exp1_a1">Algorithme de <strong>scoring d'urgence</strong> (triage préventif)</li>
+                                <li data-i18n="exp1_a2">Écosystème de <strong>5 tableaux de bord</strong> multi-rôles</li>
+                                <li data-i18n="exp1_a3">Notifications temps réel via <strong>WebSockets / Push</strong></li>
+                                <li data-i18n="exp1_a4">Analyse IA avec <strong>Gemini 1.5 &amp; OpenRouter</strong></li>
+                            </ul>
+                            <div class="tags">
+                                <span>Next.js 15</span><span>NestJS 11</span><span>TypeScript</span><span>PostgreSQL</span><span>TypeORM</span><span>Socket.io</span><span>JWT</span><span>Gemini 1.5</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="xp__item" data-reveal>
+                        <aside class="xp__meta">
+                            <div class="xp__logo"><img src="assets/img/logos/business-partners.png" alt="Business Partners SARL" loading="lazy"></div>
+                            <span class="xp__date mono" data-i18n="exp2_date">Juin — Juillet 2026</span>
+                            <span class="xp__loc mono" data-i18n="exp_loc">Fès, Maroc</span>
+                            <span class="chip" data-i18n="exp2_badge">Stage</span>
+                        </aside>
+                        <div class="xp__body">
+                            <h3 class="xp__role" data-i18n="exp2_role">Développeur Full-Stack</h3>
+                            <p class="xp__company">Business Partners SARL</p>
+                            <p class="xp__desc" data-i18n="exp2_desc">ERP e-commerce COD pour le secteur de la chaussure (SIMAC &amp; MY SHOES) : gestion de stock, workflow de commandes, intégrations marketplaces et contrôle d'accès avec piste d'audit.</p>
+                            <ul class="xp__list">
+                                <li data-i18n="exp2_a1">Module stock avec <strong>QR codes, codes-barres &amp; import CSV/XLSX</strong></li>
+                                <li data-i18n="exp2_a2">Workflow de commandes en <strong>machine à états</strong></li>
+                                <li data-i18n="exp2_a3">Intégrations <strong>Shopify / YouCan</strong></li>
+                                <li data-i18n="exp2_a4">Système <strong>RBAC avec piste d'audit</strong></li>
+                            </ul>
+                            <div class="tags">
+                                <span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS v4</span><span>Supabase</span><span>TanStack Query</span><span>Vitest</span><span>Playwright</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PROJECTS (horizontal) ========== -->
+        <section id="projects" class="section projects" data-section>
+            <div class="projects__pin">
+                <div class="wrap projects__head">
+                    <header class="section__head">
+                        <span class="section__index mono">03</span>
+                        <h2 class="section__title" data-i18n="s_projects">Projets</h2>
+                        <p class="section__intro" data-i18n="projects_intro">Une sélection de projets académiques, entre IA et produit.</p>
+                    </header>
+                    <div class="projects__progress mono"><span class="projects__bar"><span></span></span></div>
+                </div>
+
+                <div class="projects__track">
+                    <article class="pcard" style="--hue: 252">
+                        <div class="pcard__visual">
+                            <span class="pcard__index mono">P/01</span>
+                            <i class="fa-solid fa-bolt pcard__icon"></i>
+                            <div class="pcard__mesh"></div>
+                        </div>
+                        <div class="pcard__body">
+                            <div class="pcard__meta mono"><span data-i18n="p1_cat">IA &amp; SaaS</span><span>2025 — 2026</span></div>
+                            <h3 class="pcard__title">EnergyAI</h3>
+                            <p class="pcard__sub" data-i18n="p1_sub">Gestion intelligente des demandes clients</p>
+                            <p class="pcard__desc" data-i18n="p1_desc">SaaS pour fournisseurs d'énergie qui automatise le traitement des demandes grâce à une IA hybride (NLP CamemBERT + Random Forest).</p>
+                            <ul class="pcard__feats">
+                                <li data-i18n="p1_f1">IA hybride CamemBERT + RF</li>
+                                <li data-i18n="p1_f2">Traitement &lt; 50 ms</li>
+                                <li data-i18n="p1_f3">Génération PDF &amp; signature</li>
+                            </ul>
+                            <div class="tags"><span>React 19</span><span>FastAPI</span><span>PostgreSQL</span><span>CamemBERT</span><span>Random Forest</span></div>
+                        </div>
+                    </article>
+
+                    <article class="pcard" style="--hue: 168">
+                        <div class="pcard__visual">
+                            <span class="pcard__index mono">P/02</span>
+                            <i class="fa-solid fa-robot pcard__icon"></i>
+                            <div class="pcard__mesh"></div>
+                        </div>
+                        <div class="pcard__body">
+                            <div class="pcard__meta mono"><span data-i18n="p2_cat">IA &amp; Full-Stack</span><span>2024 — 2025</span></div>
+                            <h3 class="pcard__title" data-i18n="p2_title">Plateforme d'apprentissage</h3>
+                            <p class="pcard__sub" data-i18n="p2_sub">avec chatbot éducatif · Projet de fin d'année</p>
+                            <p class="pcard__desc" data-i18n="p2_desc">Plateforme interactive dont le chatbot accompagne les apprenants en temps réel, avec parcours personnalisé et analyse des interactions.</p>
+                            <ul class="pcard__feats">
+                                <li data-i18n="p2_f1">Chatbot IA temps réel</li>
+                                <li data-i18n="p2_f2">Parcours personnalisé</li>
+                                <li data-i18n="p2_f3">Analyse des interactions</li>
+                            </ul>
+                            <div class="tags"><span>MERN</span><span>React</span><span>Node.js</span><span>MongoDB</span><span>OpenRouter</span></div>
+                        </div>
+                    </article>
+
+                    <article class="pcard" style="--hue: 32">
+                        <div class="pcard__visual">
+                            <span class="pcard__index mono">P/03</span>
+                            <i class="fa-solid fa-chart-column pcard__icon"></i>
+                            <div class="pcard__mesh"></div>
+                        </div>
+                        <div class="pcard__body">
+                            <div class="pcard__meta mono"><span>Data Science</span><span>2024 — 2025</span></div>
+                            <h3 class="pcard__title" data-i18n="p3_title">Satisfaction transport</h3>
+                            <p class="pcard__sub" data-i18n="p3_sub">Étude statistique par ACM</p>
+                            <p class="pcard__desc" data-i18n="p3_desc">Analyse des facteurs qui influencent la satisfaction des usagers par Analyse des Correspondances Multiples, avec visualisation des résultats.</p>
+                            <ul class="pcard__feats">
+                                <li data-i18n="p3_f1">Analyse ACM</li>
+                                <li data-i18n="p3_f2">Visualisation de données</li>
+                                <li data-i18n="p3_f3">Collecte via Google Forms</li>
+                            </ul>
+                            <div class="tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>R</span></div>
+                        </div>
+                    </article>
+
+                    <a class="pcard pcard--more" href="https://github.com/EchlouchiAli07" target="_blank" rel="noopener" data-cursor="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <h3 data-i18n="projects_more_t">Plus de code</h3>
+                        <p data-i18n="projects_more_d">Retrouvez mes autres dépôts sur GitHub.</p>
+                        <span class="link-arrow">github.com/EchlouchiAli07 <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EDUCATION ========== -->
+        <section id="education" class="section education" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">04</span>
+                    <h2 class="section__title" data-i18n="s_education">Formation</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="tl" data-reveal>
+                        <span class="tl__dot"></span>
+                        <span class="tl__year mono">2025 — 2027</span>
+                        <div class="tl__body">
+                            <h3 data-i18n="edu1_title">Master IS2IA</h3>
+                            <p class="tl__school" data-i18n="edu_school">École Supérieure d'Ingénierie en Sciences Appliquées, Fès</p>
+                            <p data-i18n="edu1_desc">Ingénierie des Systèmes d'Information et Intelligence Artificielle.</p>
+                            <div class="tags"><span>Machine Learning</span><span>Deep Learning</span><span>Big Data</span><span>NLP</span></div>
+                        </div>
+                        <span class="chip chip--accent" data-i18n="edu_current">En cours</span>
+                    </li>
+                    <li class="tl" data-reveal>
+                        <span class="tl__dot"></span>
+                        <span class="tl__year mono">2022 — 2025</span>
+                        <div class="tl__body">
+                            <h3 data-i18n="edu2_title">Licence en Ingénierie Logicielle</h3>
+                            <p class="tl__school" data-i18n="edu_school">École Supérieure d'Ingénierie en Sciences Appliquées, Fès</p>
+                            <p data-i18n="edu2_desc">Bac+3 en ingénierie logicielle.</p>
+                            <div class="tags"><span>Java</span><span>Python</span><span>React</span><span>SQL</span><span>UML</span></div>
+                        </div>
+                        <span class="chip" data-i18n="edu_done">Diplômé</span>
+                    </li>
+                    <li class="tl" data-reveal>
+                        <span class="tl__dot"></span>
+                        <span class="tl__year mono">2021 — 2022</span>
+                        <div class="tl__body">
+                            <h3 data-i18n="edu3_title">Baccalauréat Sciences PC</h3>
+                            <p class="tl__school">La Résidence 2, Fès</p>
+                            <p data-i18n="edu3_desc">Section française — Sciences physiques et chimiques.</p>
+                        </div>
+                        <span class="chip" data-i18n="edu_done">Diplômé</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ========== SKILLS ========== -->
+        <section id="skills" class="section skills" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">05</span>
+                    <h2 class="section__title" data-i18n="s_skills">Compétences</h2>
+                    <p class="section__intro" data-i18n="skills_intro">Les outils que j'utilise au quotidien pour passer de l'idée au produit.</p>
+                </header>
+
+                <div class="bento" data-reveal-stagger>
+                    <div class="bento__cell bento__cell--wide" data-tilt>
+                        <span class="bento__icon"><i class="fa-solid fa-brain"></i></span>
+                        <h3 data-i18n="sk_ai">IA &amp; Data Science</h3>
+                        <div class="tags tags--lg"><span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>NLP</span><span>CamemBERT</span><span>LLM</span><span>Pandas</span><span>R</span></div>
+                    </div>
+                    <div class="bento__cell" data-tilt>
+                        <span class="bento__icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <h3 data-i18n="sk_web">Développement full-stack</h3>
+                        <div class="tags tags--lg"><span>React</span><span>Next.js</span><span>NestJS</span><span>FastAPI</span><span>Node.js</span><span>TypeScript</span></div>
+                    </div>
+                    <div class="bento__cell" data-tilt>
+                        <span class="bento__icon"><i class="fa-solid fa-database"></i></span>
+                        <h3 data-i18n="sk_db">Données &amp; Big Data</h3>
+                        <div class="tags tags--lg"><span>PostgreSQL</span><span>MongoDB</span><span>Supabase</span><span>Spark</span><span>Hadoop</span><span>Power BI</span></div>
+                    </div>
+                    <div class="bento__cell bento__cell--wide" data-tilt>
+                        <span class="bento__icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <h3 data-i18n="sk_tools">Outils &amp; méthodes</h3>
+                        <div class="tags tags--lg"><span>Git / GitHub</span><span>Docker</span><span>Postman</span><span>Vitest</span><span>Playwright</span><span>Agile Scrum</span><span>UML</span><span>Merise</span><span>CI/CD</span></div>
+                    </div>
+                    <div class="bento__cell bento__cell--langs" data-tilt>
+                        <h3 data-i18n="s_languages">Langues</h3>
+                        <ul class="langs">
+                            <li><span class="ring" style="--p: 100"><b class="mono">AR</b></span><div><strong data-i18n="lang_ar">Arabe</strong><small data-i18n="lang_ar_l">Langue maternelle</small></div></li>
+                            <li><span class="ring" style="--p: 85"><b class="mono">FR</b></span><div><strong data-i18n="lang_fr">Français</strong><small data-i18n="lang_fr_l">Avancé · TCF B2</small></div></li>
+                            <li><span class="ring" style="--p: 70"><b class="mono">EN</b></span><div><strong data-i18n="lang_en">Anglais</strong><small data-i18n="lang_en_l">Intermédiaire · B1/B2</small></div></li>
+                        </ul>
+                    </div>
+                    <div class="bento__cell bento__cell--soft" data-tilt>
+                        <h3 data-i18n="soft_title">Soft skills</h3>
+                        <p data-i18n="soft_list">Travail d'équipe · Résolution de problèmes · Communication · Autonomie · Adaptabilité</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CERTIFICATIONS ========== -->
+        <section id="certifications" class="section certs" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">06</span>
+                    <h2 class="section__title" data-i18n="s_certs">Certifications</h2>
+                    <p class="section__intro" data-i18n="certs_intro">Six certifications vérifiables — cliquez pour ouvrir le PDF.</p>
+                </header>
+
+                <ul class="cert-list" data-reveal-stagger>
+                    <li><a href="assets/docs/certifications/ibm-data-analysis-python.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">IBM</span><span class="cert__name">Data Analysis with Python</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/docs/certifications/microsoft-computer-vision-azure.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">Microsoft</span><span class="cert__name">Computer Vision with Azure</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/docs/certifications/cisco-ethical-hacker.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">Ethical Hacker</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/docs/certifications/cisco-ndg-linux-essentials.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">Cisco · NDG</span><span class="cert__name">Linux Essentials</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/docs/certifications/cisco-introduction-iot.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name" data-i18n="cert_iot">Introduction à l'IoT</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/docs/certifications/cisco-cpp-essentials-1.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">C++ Essentials I</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="section contact" data-section>
+            <div class="wrap">
+                <header class="section__head">
+                    <span class="section__index mono">07</span>
+                    <h2 class="section__title" data-i18n="s_contact">Contact</h2>
+                </header>
+
+                <h3 class="contact__title" data-i18n="contact_title">Parlons de votre <em>prochain projet</em>.</h3>
+                <p class="contact__lead" data-reveal data-i18n="contact_lead">Stage, emploi ou collaboration : je réponds rapidement.</p>
+
+                <div class="contact__grid">
+                    <div class="contact__info" data-reveal>
+                        <div class="email-big">
+                            <a href="mailto:chlouchiali3@gmail.com" class="email-big__link" data-magnetic>chlouchiali3@gmail.com</a>
+                            <button type="button" class="ctrl ctrl--icon" data-copy-email aria-label="Copier l'email"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <ul class="contact__rows mono">
+                            <li><span data-i18n="contact_phone">Téléphone</span><a href="tel:+212644114528">+212 6 44 11 45 28</a></li>
+                            <li><span data-i18n="contact_loc">Localisation</span><span data-i18n="contact_loc_v">Fès, Maroc</span></li>
+                        </ul>
+                        <div class="socials">
+                            <a href="https://linkedin.com/in/echlouchi-ali/" target="_blank" rel="noopener" class="social" data-magnetic aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
+                            <a href="https://github.com/EchlouchiAli07" target="_blank" rel="noopener" class="social" data-magnetic aria-label="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+                            <a href="assets/docs/Ali-Echlouchi-CV.pdf" download class="social" data-magnetic><i class="fa-solid fa-file-arrow-down"></i><span>CV</span></a>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" class="form" data-reveal novalidate>
+                        <div class="field">
+                            <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
+                            <label for="name" data-i18n="form_name">Nom complet</label>
+                        </div>
+                        <div class="field">
+                            <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+                            <label for="email" data-i18n="form_email">Email</label>
+                        </div>
+                        <div class="field">
+                            <input type="text" id="subject" name="subject" placeholder=" " required>
+                            <label for="subject" data-i18n="form_subject">Sujet</label>
+                        </div>
+                        <div class="field">
+                            <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                            <label for="message" data-i18n="form_msg">Message</label>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full" data-magnetic>
+                            <span class="btn__text" data-i18n="form_send">Envoyer le message</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer__big" aria-hidden="true">ALI ECHLOUCHI</div>
+        <div class="wrap footer__row mono">
+            <span>© <span class="year">2026</span> · <span data-i18n="footer_rights">Conçu et développé par Ali Echlouchi</span></span>
+            <span>Fès <span class="clock">--:--</span></span>
+            <a href="#home" class="footer__top"><span data-i18n="footer_top">Haut de page</span> <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- ========== AI ASSISTANT ========== -->
+    <button type="button" class="ai-fab" data-open-ai aria-label="Ouvrir l'assistant IA">
+        <span class="ai-fab__orb"></span>
+        <span class="ai-fab__text" data-i18n="ai_fab">Demander à l'IA</span>
+    </button>
+
+    <section class="ai" aria-label="Assistant IA" aria-hidden="true">
+        <header class="ai__head">
+            <span class="ai__orb"></span>
+            <div>
+                <h2 data-i18n="ai_title">Assistant IA</h2>
+                <p class="mono" data-i18n="ai_sub">Questions sur le parcours d'Ali</p>
+            </div>
+            <button type="button" class="ctrl ctrl--icon" data-close-ai aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="ai__log" aria-live="polite"></div>
+        <div class="ai__chips"></div>
+        <form class="ai__form">
+            <input type="text" name="q" maxlength="500" autocomplete="off" data-i18n-placeholder="ai_placeholder" placeholder="Posez une question…" aria-label="Votre question">
+            <button type="submit" aria-label="Envoyer"><i class="fa-solid fa-arrow-up"></i></button>
+        </form>
+        <p class="ai__note mono" data-i18n="ai_powered">Propulsé par Claude · réponses basées sur ce portfolio</p>
+    </section>
+
+    <!-- ========== COMMAND PALETTE ========== -->
+    <div class="cmd" role="dialog" aria-modal="true" aria-label="Palette de commandes" aria-hidden="true">
+        <div class="cmd__backdrop" data-close-cmd></div>
+        <div class="cmd__panel">
+            <div class="cmd__search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="cmd__input" data-i18n-placeholder="cmd_placeholder" placeholder="Rechercher une section ou une action…" aria-label="Rechercher">
+                <kbd class="mono">Esc</kbd>
+            </div>
+            <ul class="cmd__list" role="listbox"></ul>
+        </div>
+    </div>
+
+    <div class="toasts" aria-live="polite"></div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
