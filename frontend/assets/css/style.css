@@ -738,8 +738,17 @@ ol {
     color: var(--accent);
 }
 
-[lang="ar"] .hero__title {
-    letter-spacing: -0.03em;
+/* Arabe : pas d'espacement négatif (il casse les liaisons entre lettres) ni d'italique synthétique */
+[lang="ar"] .hero__title,
+[lang="ar"] .hero__title .serif-italic,
+[lang="ar"] .loader__name,
+[lang="ar"] .footer__big {
+    letter-spacing: 0;
+    font-style: normal;
+}
+
+[lang="ar"] .split-chars {
+    direction: rtl;
 }
 
 .split-chars {

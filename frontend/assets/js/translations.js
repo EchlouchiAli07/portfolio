@@ -2,6 +2,10 @@
    {email} est remplacé à l'exécution par l'adresse affichée dans la section Contact. */
 window.translations = {
     fr: {
+        name_first: "Ali",
+        name_last: "Echlouchi",
+        name_full: "Ali Echlouchi",
+        name_big: "ALI ECHLOUCHI",
         meta_title: "Ali Echlouchi — Ingénieur IA & Full-Stack",
         ui_available: "Disponible pour un stage / emploi",
         ui_menu: "Explorer",
@@ -500,6 +504,10 @@ window.translations = {
     },
 
     ar: {
+        name_first: "علي",
+        name_last: "الشلوشي",
+        name_full: "علي الشلوشي",
+        name_big: "علي الشلوشي",
         meta_title: "علي الشلوشي — مهندس ذكاء اصطناعي وتطوير متكامل",
         ui_available: "متاح للتدريب أو العمل",
         ui_menu: "استكشف",

@@ -78,6 +78,7 @@
         if (cur) cur.textContent = lang.toUpperCase();
         $$('[data-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
         if (t('meta_title')) document.title = t('meta_title');
+        renderHeroName();
 
         store.set('language', lang);
         langHooks.forEach(fn => fn(lang));
@@ -292,9 +293,12 @@
 
     // ---------- Hero ----------
     function splitChars(el) {
-        const text = el.textContent;
+        const text = el.dataset.name ? t(el.dataset.name) : el.textContent;
         el.textContent = '';
-        [...text].forEach(ch => {
+        // L'arabe est une écriture liée : découper lettre par lettre casserait les liaisons,
+        // on anime donc le mot entier.
+        const parts = lang === 'ar' ? [text] : [...text];
+        parts.forEach(ch => {
             const s = document.createElement('span');
             s.className = 'char';
             s.textContent = ch === ' ' ? ' ' : ch;
@@ -302,7 +306,16 @@
         });
     }
 
+    // Nom du hero : traduit et redécoupé à chaque changement de langue
+    function renderHeroName() {
+        $$('.split-chars[data-name]').forEach(splitChars);
+        const h1 = $('.hero__title');
+        if (h1) h1.setAttribute('aria-label', t('name_full'));
+        if (hasGSAP && !prefersReduced && !Hero.played) gsap.set('.hero__title .char', { yPercent: 115 });
+    }
+
     const Hero = {
+        played: false,
         prepare() {
             $$('.split-chars').forEach(splitChars);
             if (!hasGSAP || prefersReduced) return;
@@ -313,6 +326,7 @@
             gsap.set(['.corner', '.ai-fab'], { autoAlpha: 0, y: -10 });
         },
         intro() {
+            this.played = true;
             if (!hasGSAP || prefersReduced) return;
             const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
             tl.to('.hero__title .char', { yPercent: 0, duration: 1.4, stagger: 0.035 })
