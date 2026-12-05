@@ -71,18 +71,32 @@
             <kbd class="mono"><span class="kbd-mod">Ctrl</span>K</kbd>
         </button>
         <div class="lang">
-            <button class="ctrl ctrl--icon" type="button" data-lang-toggle aria-haspopup="true" aria-expanded="false" aria-label="Langue">
-                <span class="mono current-lang">FR</span>
+            <button class="ctrl ctrl--icon lang__btn" type="button" data-lang-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Langue">
+                <span class="lang__now mono"><span class="current-lang">FR</span></span>
             </button>
-            <div class="lang__menu" role="menu">
-                <button type="button" role="menuitem" data-lang="fr">Français</button>
-                <button type="button" role="menuitem" data-lang="en">English</button>
-                <button type="button" role="menuitem" data-lang="es">Español</button>
-                <button type="button" role="menuitem" data-lang="ar">العربية</button>
+            <div class="lang__menu" id="lang-menu" role="menu" aria-labelledby="lang-menu-title">
+                <p class="lang__head mono" id="lang-menu-title"><span class="lang__prompt">›</span> <span data-i18n="ui_lang_title">Langue de sortie</span></p>
+                <span class="lang__hl" aria-hidden="true"></span>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><span class="lang__glyph" aria-hidden="true">É</span><span class="lang__name">Français</span><span class="lang__code mono">fr</span></button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en"><span class="lang__glyph" aria-hidden="true">W</span><span class="lang__name">English</span><span class="lang__code mono">en</span></button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><span class="lang__glyph" aria-hidden="true">Ñ</span><span class="lang__name">Español</span><span class="lang__code mono">es</span></button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar"><span class="lang__glyph" aria-hidden="true">ع</span><span class="lang__name" dir="rtl">العربية</span><span class="lang__code mono">ar</span></button>
             </div>
         </div>
-        <button class="ctrl ctrl--icon" type="button" data-theme-toggle aria-label="Changer de thème">
-            <i class="fa-solid fa-sun theme-icon"></i>
+        <button class="ctrl ctrl--icon orb-btn" type="button" data-theme-toggle aria-label="Changer de thème">
+            <svg class="orb" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="orb__rays">
+                    <line x1="12" y1="1.6" x2="12" y2="3.4"/><line x1="12" y1="20.6" x2="12" y2="22.4"/>
+                    <line x1="1.6" y1="12" x2="3.4" y2="12"/><line x1="20.6" y1="12" x2="22.4" y2="12"/>
+                    <line x1="4.6" y1="4.6" x2="5.9" y2="5.9"/><line x1="18.1" y1="18.1" x2="19.4" y2="19.4"/>
+                    <line x1="4.6" y1="19.4" x2="5.9" y2="18.1"/><line x1="18.1" y1="5.9" x2="19.4" y2="4.6"/>
+                </g>
+                <g class="orb__stars">
+                    <circle cx="20" cy="4.5" r="0.7"/><circle cx="3.6" cy="6" r="0.5"/><circle cx="19.2" cy="19" r="0.5"/>
+                </g>
+                <circle class="orb__body" cx="12" cy="12" r="6.6"/>
+                <path class="orb__lit" d=""/>
+            </svg>
         </button>
     </div>
 

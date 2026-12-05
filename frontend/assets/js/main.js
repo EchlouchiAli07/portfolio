@@ -139,26 +139,255 @@
         });
     }
 
-    // ---------- Theme ----------
-    function syncThemeIcon() {
+    // ---------- Theme : « Terminateur » ----------
+    // Le bouton est une petite planète : sa phase (0 = nouvelle lune, 0.5 = pleine) se dessine
+    // comme une vraie phase lunaire. La ligne jour/nuit avance toujours de droite à gauche,
+    // et la page entière bascule avec la même courbe, partie du bouton.
+    const Orb = (() => {
+        const PHASE = { light: 0.5, dark: 0.88 };
+        const R = 6.6, C = 12;
+        let phase = PHASE.dark, raf = 0, busyUntil = 0;
+        const isDark = () => root.getAttribute('data-theme') !== 'light';
+
+        function path(p) {
+            p = ((p % 1) + 1) % 1;
+            const rx = Math.abs(Math.cos(2 * Math.PI * p)) * R;
+            const top = `${C} ${C - R}`, bottom = `${C} ${C + R}`;
+            const waxing = p < 0.5;
+            const edge = waxing ? (p < 0.25 ? 0 : 1) : (p < 0.75 ? 0 : 1);
+            return `M${top} A${R} ${R} 0 0 ${waxing ? 1 : 0} ${bottom} A${rx.toFixed(3)} ${R} 0 0 ${edge} ${top}Z`;
+        }
+
+        function draw(p) {
+            phase = p;
+            const lit = $('.orb__lit');
+            if (!lit) return;
+            lit.setAttribute('d', path(p));
+            const illum = (1 - Math.cos(2 * Math.PI * p)) / 2;
+            const svg = lit.ownerSVGElement;
+            svg.style.setProperty('--sun', Math.max(0, (illum - 0.82) / 0.18).toFixed(3));
+            svg.style.setProperty('--night', Math.max(0, (0.45 - illum) / 0.45).toFixed(3));
+        }
+
+        // Toujours vers l'avant : la phase ne recule jamais, comme une rotation réelle
+        function to(target, duration) {
+            cancelAnimationFrame(raf);
+            const from = phase;
+            let end = Math.floor(from) + target;
+            while (end <= from + 0.001) end += 1;
+            if (prefersReduced || !duration) { draw(end); return; }
+            const t0 = performance.now();
+            busyUntil = t0 + duration;
+            const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+            const step = now => {
+                const k = Math.min(1, (now - t0) / duration);
+                draw(from + (end - from) * ease(k));
+                if (k < 1) raf = requestAnimationFrame(step);
+            };
+            raf = requestAnimationFrame(step);
+        }
+
+        // Aperçu au survol : le terminateur glisse un peu, pour annoncer ce qui va arriver
+        function peek(on) {
+            if (prefersReduced || performance.now() < busyUntil) return;
+            const base = Math.floor(phase) + (isDark() ? PHASE.dark : PHASE.light);
+            const goal = on ? base + 0.06 : base;
+            cancelAnimationFrame(raf);
+            const from = phase, t0 = performance.now();
+            const step = now => {
+                const k = Math.min(1, (now - t0) / 380);
+                draw(from + (goal - from) * (1 - Math.pow(1 - k, 3)));
+                if (k < 1) raf = requestAnimationFrame(step);
+            };
+            raf = requestAnimationFrame(step);
+        }
+
+        return { init() { draw(isDark() ? PHASE.dark : PHASE.light); }, to: (theme, d) => to(PHASE[theme], d), peek };
+    })();
+
+    function syncThemeUI() {
         const dark = root.getAttribute('data-theme') !== 'light';
-        const icon = $('.theme-icon');
-        if (icon) icon.className = `fa-solid ${dark ? 'fa-sun' : 'fa-moon'} theme-icon`;
+        const label = t(dark ? 'ui_theme_light' : 'ui_theme_dark');
+        $$('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-label', label); b.title = label; });
         const meta = $('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', dark ? '#0b0b0d' : '#f4f3ef');
     }
 
-    function toggleTheme() {
+    const SWEEP_MS = 1100;
+    function toggleTheme(e) {
         const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        store.set('theme', next);
-        syncThemeIcon();
-        NeuralField.refreshColors();
+        const commit = () => {
+            root.setAttribute('data-theme', next);
+            store.set('theme', next);
+            syncThemeUI();
+            NeuralField.refreshColors();
+        };
+        Orb.to(next, SWEEP_MS);
+
+        if (prefersReduced || !document.startViewTransition) { commit(); return; }
+
+        // Point de départ : le bouton (ou son centre si l'action vient du clavier / de la palette)
+        const btn = $('[data-theme-toggle]');
+        const r = btn ? btn.getBoundingClientRect() : { left: innerWidth, top: 0, width: 0, height: 0 };
+        const x = e && e.clientX ? e.clientX : r.left + r.width / 2;
+        const y = e && e.clientY ? e.clientY : r.top + r.height / 2;
+        // Ellipse très haute : son bord est une courbe douce, comme le terminateur d'une planète
+        const ry = innerHeight * 3;
+        const rx = Math.max(x, innerWidth - x) * 1.15;
+
+        root.classList.add('is-sweeping');
+        const vt = document.startViewTransition(commit);
+        vt.ready.then(() => {
+            root.animate(
+                { clipPath: [`ellipse(0px ${ry}px at ${x}px ${y}px)`, `ellipse(${rx}px ${ry}px at ${x}px ${y}px)`] },
+                { duration: SWEEP_MS, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+        }).catch(() => {});
+        vt.finished.finally(() => root.classList.remove('is-sweeping'));
     }
 
     function initTheme() {
-        syncThemeIcon();
-        $$('[data-theme-toggle]').forEach(b => b.addEventListener('click', toggleTheme));
+        Orb.init();
+        syncThemeUI();
+        $$('[data-theme-toggle]').forEach(b => {
+            b.addEventListener('click', toggleTheme);
+            b.addEventListener('pointerenter', () => Orb.peek(true));
+            b.addEventListener('pointerleave', () => Orb.peek(false));
+        });
+        onLanguageChange(syncThemeUI);
+    }
+
+    // ---------- Langue : « Re-génération » ----------
+    // Au changement de langue, le texte visible est réécrit jeton par jeton, avec un curseur,
+    // comme la sortie d'un modèle de langage.
+    const Regen = (() => {
+        let gen = 0;
+
+        function tokenize(text, wordMode) {
+            const out = [];
+            const re = /(\s+)|(\S+)/g;
+            let m;
+            while ((m = re.exec(text))) {
+                if (m[1]) { if (out.length) out[out.length - 1] += m[1]; else out.push(m[1]); continue; }
+                const w = [...m[2]];
+                // Arabe : mot entier (l'écriture est liée). Sinon : morceaux de ~4 caractères, à la façon d'un tokenizer BPE
+                if (wordMode || w.length <= 6) { out.push(m[2]); continue; }
+                for (let i = 0; i < w.length; i += 4) out.push(w.slice(i, i + 4).join(''));
+            }
+            return out;
+        }
+
+        function wrap(el, wordMode) {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+            const toks = [], holders = [];
+            nodes.forEach(node => {
+                const spans = tokenize(node.nodeValue, wordMode).map(s => {
+                    const sp = document.createElement('span');
+                    sp.className = 'tok';
+                    sp.textContent = s;
+                    return sp;
+                });
+                if (!spans.length) return;
+                node.replaceWith(...spans);
+                toks.push(...spans);
+                holders.push({ node, spans });
+            });
+            return { toks, holders };
+        }
+
+        // Remet les nœuds texte d'origine : le DOM redevient exactement ce qu'il était
+        function unwrap(holders) {
+            holders.forEach(({ node, spans }) => {
+                if (!spans[0].parentNode) return;
+                spans[0].before(node);
+                spans.forEach(s => s.remove());
+            });
+        }
+
+        function run() {
+            if (prefersReduced || document.hidden) return;
+            const my = ++gen;
+            const vh = innerHeight;
+            const wordMode = lang === 'ar';
+            const jobs = [];
+            $$('[data-i18n]').forEach(el => {
+                if (jobs.length >= 48) return;
+                if (el.closest('.lang__menu, [data-statement], [aria-hidden="true"]')) return;
+                if (el.parentElement && el.parentElement.closest('[data-i18n]')) return;
+                const r = el.getBoundingClientRect();
+                if (!r.width || r.bottom < 0 || r.top > vh) return;
+                if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+                jobs.push({ el, top: r.top });
+            });
+            if (!jobs.length) return;
+
+            const now0 = performance.now();
+            jobs.forEach(j => {
+                Object.assign(j, wrap(j.el, wordMode));
+                j.start = now0 + 40 + Math.min(1, Math.max(0, j.top / vh)) * 320;
+                j.dur = Math.min(1000, Math.max(260, 160 + j.toks.length * 26));
+                j.shown = 0;
+                j.caret = document.createElement('span');
+                j.caret.className = 'tok-caret';
+                j.caret.setAttribute('aria-hidden', 'true');
+                if (j.toks[0]) j.toks[0].before(j.caret);
+            });
+
+            const finish = j => {
+                j.caret.remove();
+                j.done = true;
+                setTimeout(() => unwrap(j.holders), 520);
+            };
+
+            // Onglet masqué : requestAnimationFrame s'arrête, on affiche tout d'un coup plutôt que de laisser du texte invisible
+            const abort = () => {
+                document.removeEventListener('visibilitychange', flush);
+                jobs.forEach(j => { j.caret.remove(); unwrap(j.holders); });
+            };
+            function flush() { if (document.hidden && my === gen) { gen++; abort(); } }
+            document.addEventListener('visibilitychange', flush);
+
+            const step = now => {
+                if (my !== gen) { abort(); return; }
+                let pending = false;
+                jobs.forEach(j => {
+                    if (j.done) return;
+                    const k = (now - j.start) / j.dur;
+                    if (k < 0) { pending = true; return; }
+                    const target = Math.min(j.toks.length, Math.ceil(k * j.toks.length));
+                    for (; j.shown < target; j.shown++) j.toks[j.shown].classList.add('is-on');
+                    if (j.shown >= j.toks.length) finish(j);
+                    else { j.toks[j.shown].before(j.caret); pending = true; }
+                });
+                if (pending) requestAnimationFrame(step);
+                else document.removeEventListener('visibilitychange', flush);
+            };
+            requestAnimationFrame(step);
+        }
+
+        return { run, cancel() { gen++; } };
+    })();
+
+    function flipLangCode() {
+        const cur = $('.current-lang');
+        if (!cur || prefersReduced || !cur.animate) return;
+        cur.animate(
+            [{ transform: 'translateY(110%)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'none' }],
+            { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+    }
+
+    function switchLanguage(code) {
+        if (code === lang) return;
+        Regen.cancel();
+        applyLanguage(code);
+        flipLangCode();
+        if (hasGSAP && !prefersReduced && Hero.played) {
+            gsap.fromTo('.hero__title .char', { yPercent: 115 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.035 });
+        }
+        Regen.run();
     }
 
     // ---------- Language menu ----------
@@ -166,20 +395,69 @@
         const btn = $('[data-lang-toggle]');
         const menu = $('.lang__menu');
         if (!btn || !menu) return;
-        const close = () => { menu.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+        const items = $$('[data-lang]', menu);
+        const hl = $('.lang__hl', menu);
+
+        // Surlignage qui glisse d'une option à l'autre
+        const moveHl = item => {
+            if (!hl || !item) return;
+            hl.style.transform = `translateY(${item.offsetTop}px)`;
+            hl.style.height = `${item.offsetHeight}px`;
+            hl.classList.add('is-on');
+        };
+        const active = () => items.find(b => b.dataset.lang === lang) || items[0];
+
+        const isOpen = () => menu.classList.contains('is-open');
+        const open = (focusItem = true) => {
+            menu.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            requestAnimationFrame(() => {
+                moveHl(active());
+                if (focusItem) active().focus({ preventScroll: true });
+            });
+        };
+        const close = (refocus = false) => {
+            if (!isOpen()) return;
+            menu.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (refocus) btn.focus({ preventScroll: true });
+        };
+
         btn.addEventListener('click', e => {
             e.stopPropagation();
-            const open = menu.classList.toggle('is-open');
-            btn.setAttribute('aria-expanded', String(open));
+            if (isOpen()) close(); else open(e.detail === 0);
+        });
+        btn.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
         });
         menu.addEventListener('click', e => {
+            e.stopPropagation();
             const b = e.target.closest('[data-lang]');
             if (!b) return;
-            applyLanguage(b.dataset.lang);
-            close();
+            close(true);
+            switchLanguage(b.dataset.lang);
         });
-        document.addEventListener('click', close);
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+        items.forEach(b => {
+            b.addEventListener('pointerenter', () => moveHl(b));
+            b.addEventListener('focus', () => moveHl(b));
+        });
+        menu.addEventListener('pointerleave', () => moveHl(active()));
+        menu.addEventListener('keydown', e => {
+            const i = items.indexOf(document.activeElement);
+            const go = n => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+            if (e.key === 'ArrowDown') go(i + 1);
+            else if (e.key === 'ArrowUp') go(i - 1);
+            else if (e.key === 'Home') go(0);
+            else if (e.key === 'End') go(items.length - 1);
+            else if (e.key === 'Tab') close();
+        });
+        document.addEventListener('click', () => close());
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) close(true); });
+
+        onLanguageChange(code => {
+            items.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === code)));
+            btn.setAttribute('aria-label', t('ui_lang_label'));
+        });
     }
 
     // ---------- Clock ----------
@@ -882,7 +1160,7 @@
                 { group: 'cmd_links', label: 'LinkedIn', icon: 'fa-linkedin-in', brand: true, run: () => window.open('https://linkedin.com/in/echlouchi-ali/', '_blank', 'noopener') },
                 ...Object.entries(langNames).map(([code, name]) => ({
                     group: 'cmd_lang', label: name, icon: 'fa-language', hint: code.toUpperCase(),
-                    run: () => applyLanguage(code)
+                    run: () => switchLanguage(code)
                 }))
             ];
         }
