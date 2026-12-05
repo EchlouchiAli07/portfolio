@@ -85,13 +85,6 @@ Le site appelle automatiquement `http://localhost:3001` en local et l'API Render
 
 Ce projet est sous licence MIT. Vous êtes libre de l'utiliser comme template pour votre propre portfolio.
 
-## 👨‍💻 Auteur
 
-**Ali Echlouchi**
-- 📧 Email: chlouchiali3@gmail.com
-- 💼 LinkedIn: [echlouchi-ali](https://linkedin.com/in/echlouchi-ali/)
-- 🐙 GitHub: [EchlouchiAli07](https://github.com/EchlouchiAli07)
-
----
 
 Made with ❤️ by Ali Echlouchi
