@@ -21,6 +21,9 @@
     const CV_URL = 'assets/docs/Ali-Echlouchi-CV.pdf?v=2';
     const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
     const API_URL = IS_LOCAL ? 'http://localhost:3001' : 'https://portfolio-ali-backend.onrender.com';
+    // Assistant IA : false = réponses intégrées au site (aucun serveur requis).
+    // Passer à true une fois le backend (dossier backend/) déployé à l'adresse API_URL.
+    const CHAT_API_ENABLED = false;
     const FORMSPREE_URL = 'https://formspree.io/f/xpqjqqgg';
 
     // L'adresse de contact vient du lien affiché dans la section Contact (source unique).
@@ -1001,10 +1004,21 @@
         let offlineNoted = false;
         let lastFocus = null;
 
+        // Du plus précis au plus général : la première intention reconnue l'emporte.
         const intents = [
-            ['projects', /projet|project|proyecto|مشروع|مشاريع|energy|chatbot|r[ée]alis/i],
-            ['experience', /exp[ée]rien|stage|intern|pr[aá]ctica|trabajo|work|job|chu|h[oô]pital|hospital|erp|خبر|تدريب|عمل/i],
-            ['skills', /comp[ée]tenc|skill|habilidad|stack|techno|outil|tool|python|react|herramient|مهار|تقني/i],
+            ['chu', /\bchu\b|h[oô]pital|hospital|clini|newdev|\bpfe\b|m[ée]dic|مستشفى|استشفائي|سريري/i],
+            ['bp', /business partners|\berp\b|chaussure|shoe|footwear|calzado|e-?commerce|أحذية|تجارة/i],
+            ['energy', /energy|[ée]nerg|camembert|طاقة/i],
+            ['iot', /\biot\b|smart ?city|mqtt|rabbitmq|capteur|sensor|sensores|إنترنت الأشياء|المدينة الذكية/i],
+            ['learning', /plate-?forme d.apprentissage|learning platform|plataforma de aprendizaje|chatbot|[ée]ducati|\bpfa\b|تعليمي|محادثة/i],
+            ['basket', /panier|basket|cesta|apriori|data ?mining|power ?bi|سلة|تنقيب/i],
+            ['cv', /\bcv\b|resume|r[ée]sum[ée]|curr[ií]cul|سيرة/i],
+            ['interests', /loisir|hobb|int[ée]r[eê]t|interest|inter[eé]s|sport|natation|swim|football|voyage|travel|اهتمام|هواي/i],
+            ['soft', /soft|qualit[ée]|personnalit|personalit|savoir-[êe]tre|شخصي/i],
+            ['location', /(^|\s)o[uù](\s|\?|$)|where|d[oó]nde|ville|\bcity\b|ciudad|bas[ée] [àa]|based|localis|ubicaci|\bf[eè]s\b|\bfez\b|أين|مدينة|فاس/i],
+            ['projects', /projet|project|proyecto|مشروع|مشاريع|r[ée]alis/i],
+            ['experience', /exp[ée]rien|stage|intern|pr[aá]ctica|trabajo|work|job|خبر|تدريب|عمل/i],
+            ['skills', /comp[ée]tenc|skill|habilidad|stack|techno|outil|tool|python|react|herramient|machine learning|deep learning|\bllm\b|\brag\b|bases? de (donn|datos)|database|\bsql\b|docker|مهار|تقني/i],
             ['education', /formation|[ée]tud|master|licence|education|degree|universit|estudi|formaci|دراس|تعليم|ماستر/i],
             ['contact', /contact|e-?mail|joindre|reach|t[ée]l[ée]phone|phone|linkedin|correo|اتصال|تواصل|بريد/i],
             ['available', /dispon|available|hire|recrut|embauch|contrat|متاح|توظيف/i],
@@ -1061,21 +1075,25 @@
             const dots = typing();
 
             let reply = '';
-            try {
-                const r = await fetchWithTimeout(`${API_URL}/api/chat`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ messages: history.slice(-12) })
-                }, 25000);
-                if (r.ok) {
-                    const data = await r.json();
-                    if (data && data.success && data.reply) reply = data.reply;
-                }
-            } catch (err) { /* serveur indisponible */ }
+            if (CHAT_API_ENABLED) {
+                try {
+                    const r = await fetchWithTimeout(`${API_URL}/api/chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: history.slice(-12) })
+                    }, 25000);
+                    if (r.ok) {
+                        const data = await r.json();
+                        if (data && data.success && data.reply) reply = data.reply;
+                    }
+                } catch (err) { /* serveur indisponible */ }
+            }
 
             if (!reply) {
+                // Court délai pour un rendu naturel de l'indicateur de saisie
+                await new Promise(res => setTimeout(res, prefersReduced ? 0 : 550));
                 reply = localAnswer(q);
-                if (!offlineNoted) { reply += `\n\n${t('ai_offline')}`; offlineNoted = true; }
+                if (CHAT_API_ENABLED && !offlineNoted) { reply += `\n\n${t('ai_offline')}`; offlineNoted = true; }
             }
 
             dots.remove();
