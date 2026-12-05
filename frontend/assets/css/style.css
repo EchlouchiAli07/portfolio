@@ -2517,6 +2517,224 @@ ol {
     color: var(--muted);
 }
 
+/* ---------- 20b. VISIONNEUSE DE CERTIFICATS ---------- */
+.cv {
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    visibility: hidden;
+}
+
+.cv.is-open {
+    visibility: visible;
+}
+
+.cv__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+
+.cv.is-open .cv__backdrop {
+    opacity: 1;
+}
+
+.cv__panel {
+    position: relative;
+    width: min(1100px, 100%);
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition: opacity 0.35s var(--ease), transform 0.5s var(--ease);
+}
+
+.cv.is-open .cv__panel {
+    opacity: 1;
+    transform: none;
+}
+
+.cv__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 14px 14px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+[dir="rtl"] .cv__bar {
+    padding: 14px 22px 14px 14px;
+}
+
+.cv__issuer {
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cv__title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cv__count {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.cv__close,
+.cv__nav {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease);
+}
+
+.cv__close:hover,
+.cv__nav:hover,
+.cv__close:focus-visible,
+.cv__nav:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.cv__close:hover {
+    transform: rotate(90deg);
+}
+
+.cv__stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px 76px;
+    background: var(--surface-2);
+}
+
+.cv__img {
+    max-width: 100%;
+    max-height: calc(100vh - 48px - 73px - 40px);
+    max-height: calc(100dvh - 48px - 73px - 40px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: opacity 0.25s;
+}
+
+.cv__stage.is-loading .cv__img {
+    opacity: 0.25;
+}
+
+.cv__nav {
+    position: absolute;
+    top: calc(50% + 36px);
+    transform: translateY(-50%);
+}
+
+.cv__nav:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.cv__nav--prev {
+    inset-inline-start: 16px;
+}
+
+.cv__nav--next {
+    inset-inline-end: 16px;
+}
+
+[dir="rtl"] .cv__nav i {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 700px) {
+    .cv {
+        padding: 12px;
+    }
+
+    .cv__panel {
+        max-height: calc(100dvh - 24px);
+        border-radius: 18px;
+    }
+
+    .cv__bar {
+        padding: 10px 10px 10px 16px;
+        gap: 10px;
+    }
+
+    .cv__count {
+        display: none;
+    }
+
+    .cv__stage {
+        padding: 12px 12px 72px;
+    }
+
+    .cv__img {
+        max-height: calc(100dvh - 24px - 65px - 84px);
+    }
+
+    .cv__nav {
+        top: auto;
+        bottom: 14px;
+        transform: none;
+    }
+
+    .cv__nav:hover {
+        transform: none;
+    }
+
+    .cv__nav--prev {
+        inset-inline-start: calc(50% - 54px);
+    }
+
+    .cv__nav--next {
+        inset-inline-end: calc(50% - 54px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv__panel,
+    .cv__backdrop {
+        transition: none;
+    }
+}
+
 /* ---------- 21. TOASTS ---------- */
 .toasts {
     position: fixed;

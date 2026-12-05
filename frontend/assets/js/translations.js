@@ -122,7 +122,10 @@ window.translations = {
         soft_list: "Travail d'équipe · Résolution de problèmes · Communication · Autonomie · Adaptabilité",
 
         s_certs: "Certifications",
-        certs_intro: "Six certifications vérifiables — cliquez pour ouvrir le PDF.",
+        certs_intro: "Six certifications vérifiables — cliquez pour afficher le certificat.",
+        cv_close: "Fermer",
+        cv_prev: "Certification précédente",
+        cv_next: "Certification suivante",
         cert_iot: "Introduction à l'IoT",
 
         s_contact: "Contact",
@@ -292,7 +295,10 @@ window.translations = {
         soft_list: "Teamwork · Problem solving · Communication · Autonomy · Adaptability",
 
         s_certs: "Certifications",
-        certs_intro: "Six verifiable certifications — click to open the PDF.",
+        certs_intro: "Six verifiable certifications — click to view the certificate.",
+        cv_close: "Close",
+        cv_prev: "Previous certification",
+        cv_next: "Next certification",
         cert_iot: "Introduction to IoT",
 
         s_contact: "Contact",
@@ -462,7 +468,10 @@ window.translations = {
         soft_list: "Trabajo en equipo · Resolución de problemas · Comunicación · Autonomía · Adaptabilidad",
 
         s_certs: "Certificaciones",
-        certs_intro: "Seis certificaciones verificables: haz clic para abrir el PDF.",
+        certs_intro: "Seis certificaciones verificables: haz clic para ver el certificado.",
+        cv_close: "Cerrar",
+        cv_prev: "Certificación anterior",
+        cv_next: "Certificación siguiente",
         cert_iot: "Introducción al IoT",
 
         s_contact: "Contacto",
@@ -636,7 +645,10 @@ window.translations = {
         soft_list: "العمل الجماعي · حل المشكلات · التواصل · الاستقلالية · القدرة على التكيف",
 
         s_certs: "الشهادات",
-        certs_intro: "ست شهادات قابلة للتحقق — انقر لفتح ملف PDF.",
+        certs_intro: "ست شهادات قابلة للتحقق — انقر لعرض الشهادة.",
+        cv_close: "إغلاق",
+        cv_prev: "الشهادة السابقة",
+        cv_next: "الشهادة التالية",
         cert_iot: "مدخل إلى إنترنت الأشياء",
 
         s_contact: "تواصل",

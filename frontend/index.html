@@ -474,22 +474,22 @@
                 <header class="section__head">
                     <span class="section__index mono">06</span>
                     <h2 class="section__title" data-i18n="s_certs">Certifications</h2>
-                    <p class="section__intro" data-i18n="certs_intro">Six certifications vérifiables — cliquez pour ouvrir le PDF.</p>
+                    <p class="section__intro" data-i18n="certs_intro">Six certifications vérifiables — cliquez pour afficher le certificat.</p>
                 </header>
 
                 <ul class="cert-list" data-reveal-stagger>
-                    <li><a href="assets/docs/certifications/ibm-data-analysis-python.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">IBM</span><span class="cert__name">Data Analysis with Python</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="assets/docs/certifications/microsoft-computer-vision-azure.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">Microsoft</span><span class="cert__name">Computer Vision with Azure</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="assets/docs/certifications/cisco-ethical-hacker.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">Ethical Hacker</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="assets/docs/certifications/cisco-ndg-linux-essentials.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">Cisco · NDG</span><span class="cert__name">Linux Essentials</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="assets/docs/certifications/cisco-introduction-iot.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">Cisco</span><span class="cert__name" data-i18n="cert_iot">Introduction à l'IoT</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
-                    <li><a href="assets/docs/certifications/cisco-cpp-essentials-1.pdf" target="_blank" rel="noopener" class="cert" data-cursor-view>
-                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">C++ Essentials I</span><span class="cert__go"><i class="fa-solid fa-arrow-right"></i></span></a></li>
+                    <li><a href="assets/img/certs/ibm-data-analysis-python.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">IBM</span><span class="cert__name">Data Analysis with Python</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
+                    <li><a href="assets/img/certs/microsoft-computer-vision-azure.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">Microsoft</span><span class="cert__name">Computer Vision with Azure</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
+                    <li><a href="assets/img/certs/cisco-ethical-hacker.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">Ethical Hacker</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
+                    <li><a href="assets/img/certs/cisco-ndg-linux-essentials.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">Cisco · NDG</span><span class="cert__name">Linux Essentials</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
+                    <li><a href="assets/img/certs/cisco-introduction-iot.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name" data-i18n="cert_iot">Introduction à l'IoT</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
+                    <li><a href="assets/img/certs/cisco-cpp-essentials-1.webp" class="cert" data-cert data-cursor-view>
+                        <span class="cert__issuer mono">Cisco</span><span class="cert__name">C++ Essentials I</span><span class="cert__go"><i class="fa-regular fa-eye"></i></span></a></li>
                 </ul>
             </div>
         </section>
@@ -594,6 +594,24 @@
             </div>
             <ul class="cmd__list" role="listbox"></ul>
         </div>
+    </div>
+
+    <!-- ========== VISIONNEUSE DE CERTIFICATS ========== -->
+    <div class="cv" role="dialog" aria-modal="true" aria-labelledby="cv-title" aria-hidden="true">
+        <div class="cv__backdrop" data-close-cv></div>
+        <figure class="cv__panel">
+            <figcaption class="cv__bar">
+                <span class="cv__issuer mono"></span>
+                <span class="cv__title" id="cv-title"></span>
+                <span class="cv__count mono"></span>
+                <button type="button" class="cv__close" data-close-cv data-i18n-aria="cv_close" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+            </figcaption>
+            <div class="cv__stage">
+                <img class="cv__img" alt="" draggable="false">
+            </div>
+            <button type="button" class="cv__nav cv__nav--prev" data-cv-step="-1" data-i18n-aria="cv_prev" aria-label="Certification précédente"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" class="cv__nav cv__nav--next" data-cv-step="1" data-i18n-aria="cv_next" aria-label="Certification suivante"><i class="fa-solid fa-arrow-right"></i></button>
+        </figure>
     </div>
 
     <div class="toasts" aria-live="polite"></div>

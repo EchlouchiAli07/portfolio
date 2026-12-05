@@ -73,6 +73,10 @@
             const v = t(el.dataset.i18nPlaceholder);
             if (v) el.setAttribute('placeholder', v);
         });
+        $$('[data-i18n-aria]').forEach(el => {
+            const v = t(el.dataset.i18nAria);
+            if (v) el.setAttribute('aria-label', v);
+        });
 
         const cur = $('.current-lang');
         if (cur) cur.textContent = lang.toUpperCase();
@@ -1263,6 +1267,95 @@
         return { init, refresh() { if (dlg && dlg.classList.contains('is-open')) { buildItems(); render(); } } };
     })();
 
+    // ---------- Visionneuse de certificats ----------
+    // Ouvre le certificat dans le site (image), sans téléchargement.
+    const CertViewer = (() => {
+        let dlg, img, stage, links = [], idx = 0, lastFocus = null;
+
+        const isOpen = () => dlg && dlg.classList.contains('is-open');
+
+        function show(i) {
+            idx = (i + links.length) % links.length;
+            const a = links[idx];
+            const issuer = ($('.cert__issuer', a) || {}).textContent || '';
+            const name = ($('.cert__name', a) || {}).textContent || '';
+            stage.classList.add('is-loading');
+            img.onload = () => stage.classList.remove('is-loading');
+            img.src = a.getAttribute('href');
+            img.alt = `${name} — ${issuer}`;
+            $('.cv__issuer', dlg).textContent = issuer;
+            $('.cv__title', dlg).textContent = name;
+            $('.cv__count', dlg).textContent = `${String(idx + 1).padStart(2, '0')} / ${String(links.length).padStart(2, '0')}`;
+            // Précharge les voisins pour une navigation instantanée
+            [idx - 1, idx + 1].forEach(j => { new Image().src = links[(j + links.length) % links.length].getAttribute('href'); });
+        }
+
+        function open(i) {
+            lastFocus = document.activeElement;
+            show(i);
+            dlg.classList.add('is-open');
+            dlg.setAttribute('aria-hidden', 'false');
+            body.classList.add('cv-open');
+            if (lenis) lenis.stop();
+            setTimeout(() => $('.cv__close', dlg).focus(), 30);
+        }
+
+        function close() {
+            if (!isOpen()) return;
+            dlg.classList.remove('is-open');
+            dlg.setAttribute('aria-hidden', 'true');
+            body.classList.remove('cv-open');
+            if (lenis) lenis.start();
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        function init() {
+            dlg = $('.cv');
+            links = $$('[data-cert]');
+            if (!dlg || !links.length) return;
+            img = $('.cv__img', dlg);
+            stage = $('.cv__stage', dlg);
+
+            links.forEach((a, i) => a.addEventListener('click', e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+                e.preventDefault();
+                open(i);
+            }));
+            dlg.addEventListener('click', e => {
+                if (e.target.closest('[data-close-cv]')) close();
+                const step = e.target.closest('[data-cv-step]');
+                if (step) show(idx + Number(step.dataset.cvStep));
+            });
+            img.addEventListener('contextmenu', e => e.preventDefault());
+
+            document.addEventListener('keydown', e => {
+                if (!isOpen()) return;
+                const rtl = root.getAttribute('dir') === 'rtl';
+                if (e.key === 'Escape') { e.preventDefault(); close(); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + (rtl ? -1 : 1)); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx + (rtl ? 1 : -1)); }
+                else if (e.key === 'Tab') {
+                    const f = $$('button', dlg);
+                    const k = f.indexOf(document.activeElement);
+                    e.preventDefault();
+                    f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+                }
+            });
+
+            // Balayage horizontal sur mobile
+            let x0 = null;
+            stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', e => {
+                if (x0 === null) return;
+                const dx = e.changedTouches[0].clientX - x0;
+                x0 = null;
+                if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+            });
+        }
+
+        return { init };
+    })();
+
     // ---------- Loader ----------
     function runLoader(done) {
         const loader = $('.loader');
@@ -1309,6 +1402,7 @@
         initAnchors();
         AI.init();
         Palette.init();
+        CertViewer.init();
         initForm();
         $$('[data-copy-email]').forEach(b => b.addEventListener('click', copyEmail));
 
