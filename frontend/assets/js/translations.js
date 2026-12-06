@@ -32,7 +32,6 @@ window.translations = {
         hero_lead: "Je conçois des solutions d'IA appliquée et des plateformes full-stack qui résolvent des problèmes réels — du modèle jusqu'à l'interface.",
         btn_projects: "Voir mes projets",
         btn_ask_ai: "Interroger mon IA",
-        btn_cv: "Télécharger le CV",
 
         s_about: "À propos",
         about_statement: "Je fusionne l'intelligence artificielle et le développement web moderne pour transformer des problèmes complexes en produits simples, rapides et utiles.",
@@ -167,7 +166,6 @@ window.translations = {
         cmd_ai: "Poser une question à l'IA",
         cmd_theme: "Changer de thème",
         cmd_email: "Copier l'email",
-        cmd_cv: "Télécharger le CV",
         cmd_empty: "Aucun résultat",
 
         ai_fab: "Demander à l'IA",
@@ -192,7 +190,7 @@ window.translations = {
         ai_fb_iot: "La **plateforme IoT Smart City** (2026) collecte et supervise en temps réel des capteurs connectés via **MQTT** et **RabbitMQ**, avec un tableau de bord des métriques et une architecture microservices conteneurisée (FastAPI, Docker, React).",
         ai_fb_learning: "Pour son projet de fin d'année (PFA, 2025), Ali a conçu une **plateforme d'apprentissage** avec un chatbot à base de LLM qui assiste les apprenants en temps réel : parcours personnalisé et analyse des interactions (stack MERN + OpenRouter).",
         ai_fb_basket: "L'**analyse du panier d'achat** (2026) est un projet de data mining : extraction de règles d'association avec l'algorithme **Apriori** sur les ventes d'un restaurant, restituées dans un tableau de bord **Power BI** (Python, Pandas).",
-        ai_fb_cv: "Le CV d'Ali est téléchargeable en PDF depuis la section « À propos » ou le bouton CV de la section Contact.",
+        ai_fb_cv: "Le CV d'Ali est disponible sur demande : écrivez-lui à {email}.",
         ai_fb_interests: "En dehors du code, Ali pratique la **natation** et le **football**, et aime **voyager**.",
         ai_fb_soft: "Ali est rigoureux et curieux. Ses points forts : **communication**, travail avec des **équipes pluridisciplinaires**, **adaptation** et **gestion du temps**.",
         ai_fb_location: "Ali est basé à **Fès, au Maroc**, où il suit son Master IS2IA à l'ESISA.",
@@ -226,7 +224,6 @@ window.translations = {
         hero_lead: "I build applied AI solutions and full-stack platforms that solve real problems — from the model all the way to the interface.",
         btn_projects: "See my projects",
         btn_ask_ai: "Ask my AI",
-        btn_cv: "Download my resume",
 
         s_about: "About",
         about_statement: "I bring artificial intelligence and modern web development together to turn complex problems into simple, fast and useful products.",
@@ -361,7 +358,6 @@ window.translations = {
         cmd_ai: "Ask the AI a question",
         cmd_theme: "Toggle theme",
         cmd_email: "Copy email",
-        cmd_cv: "Download resume",
         cmd_empty: "No results",
 
         ai_fab: "Ask the AI",
@@ -386,7 +382,7 @@ window.translations = {
         ai_fb_iot: "The **Smart City IoT platform** (2026) collects and monitors connected sensors in real time over **MQTT** and **RabbitMQ**, with a metrics dashboard and a containerized microservices architecture (FastAPI, Docker, React).",
         ai_fb_learning: "For his final-year project (2025), Ali designed a **learning platform** with an LLM-based chatbot that supports learners in real time: personalized paths and interaction analytics (MERN stack + OpenRouter).",
         ai_fb_basket: "The **market basket analysis** (2026) is a data mining project: association rule mining with the **Apriori** algorithm on a restaurant's sales, presented in a **Power BI** dashboard (Python, Pandas).",
-        ai_fb_cv: "Ali's resume can be downloaded as a PDF from the About section or the CV button in the Contact section.",
+        ai_fb_cv: "Ali's resume is available on request: email him at {email}.",
         ai_fb_interests: "Outside of code, Ali enjoys **swimming**, **football** and **travelling**.",
         ai_fb_soft: "Ali is rigorous and curious. His strengths: **communication**, working in **cross-functional teams**, **adaptability** and **time management**.",
         ai_fb_location: "Ali is based in **Fez, Morocco**, where he is pursuing his IS2IA Master's at ESISA.",
@@ -420,7 +416,6 @@ window.translations = {
         hero_lead: "Diseño soluciones de IA aplicada y plataformas full-stack que resuelven problemas reales, desde el modelo hasta la interfaz.",
         btn_projects: "Ver mis proyectos",
         btn_ask_ai: "Pregunta a mi IA",
-        btn_cv: "Descargar el CV",
 
         s_about: "Sobre mí",
         about_statement: "Uno la inteligencia artificial y el desarrollo web moderno para convertir problemas complejos en productos simples, rápidos y útiles.",
@@ -555,7 +550,6 @@ window.translations = {
         cmd_ai: "Hacer una pregunta a la IA",
         cmd_theme: "Cambiar tema",
         cmd_email: "Copiar email",
-        cmd_cv: "Descargar el CV",
         cmd_empty: "Sin resultados",
 
         ai_fab: "Pregunta a la IA",
@@ -580,7 +574,7 @@ window.translations = {
         ai_fb_iot: "La **plataforma IoT Smart City** (2026) recoge y supervisa en tiempo real sensores conectados mediante **MQTT** y **RabbitMQ**, con un panel de métricas y una arquitectura de microservicios en contenedores (FastAPI, Docker, React).",
         ai_fb_learning: "Para su proyecto de fin de curso (2025), Ali diseñó una **plataforma de aprendizaje** con un chatbot basado en LLM que asiste a los estudiantes en tiempo real: itinerario personalizado y análisis de interacciones (stack MERN + OpenRouter).",
         ai_fb_basket: "El **análisis de la cesta de la compra** (2026) es un proyecto de minería de datos: extracción de reglas de asociación con el algoritmo **Apriori** sobre las ventas de un restaurante, presentadas en un panel de **Power BI** (Python, Pandas).",
-        ai_fb_cv: "El CV de Ali se puede descargar en PDF desde la sección «Sobre mí» o con el botón CV de la sección Contacto.",
+        ai_fb_cv: "El CV de Ali está disponible bajo petición: escríbele a {email}.",
         ai_fb_interests: "Fuera del código, a Ali le gustan la **natación**, el **fútbol** y **viajar**.",
         ai_fb_soft: "Ali es riguroso y curioso. Sus puntos fuertes: **comunicación**, trabajo en **equipos multidisciplinares**, **adaptación** y **gestión del tiempo**.",
         ai_fb_location: "Ali vive en **Fez, Marruecos**, donde cursa el Máster IS2IA en la ESISA.",
@@ -618,7 +612,6 @@ window.translations = {
         hero_lead: "أصمّم حلول ذكاء اصطناعي تطبيقية ومنصات متكاملة تحل مشكلات حقيقية — من النموذج حتى الواجهة.",
         btn_projects: "شاهد مشاريعي",
         btn_ask_ai: "اسأل مساعدي الذكي",
-        btn_cv: "تحميل السيرة الذاتية",
 
         s_about: "نبذة عني",
         about_statement: "أجمع بين الذكاء الاصطناعي وتطوير الويب الحديث لأحوّل المشكلات المعقدة إلى منتجات بسيطة وسريعة ومفيدة.",
@@ -753,7 +746,6 @@ window.translations = {
         cmd_ai: "اطرح سؤالًا على المساعد الذكي",
         cmd_theme: "تغيير المظهر",
         cmd_email: "نسخ البريد الإلكتروني",
-        cmd_cv: "تحميل السيرة الذاتية",
         cmd_empty: "لا توجد نتائج",
 
         ai_fab: "اسأل المساعد الذكي",
@@ -778,7 +770,7 @@ window.translations = {
         ai_fb_iot: "**منصة إنترنت الأشياء للمدينة الذكية** (2026) تجمع وتراقب بيانات أجهزة الاستشعار المتصلة في الوقت الفعلي عبر **MQTT** و**RabbitMQ**، مع لوحة للمؤشرات وبنية خدمات مصغرة في حاويات (FastAPI وDocker وReact).",
         ai_fb_learning: "في مشروع نهاية السنة (2025)، صمّم علي **منصة تعليمية** مع روبوت محادثة مبني على نموذج لغوي يساعد المتعلمين في الوقت الفعلي: مسار مخصص وتحليل للتفاعلات (MERN + OpenRouter).",
         ai_fb_basket: "**تحليل سلة المشتريات** (2026) مشروع لتنقيب البيانات: استخراج قواعد الارتباط بخوارزمية **Apriori** من مبيعات مطعم، وعرضها في لوحة **Power BI** (Python وPandas).",
-        ai_fb_cv: "يمكن تحميل السيرة الذاتية لعلي بصيغة PDF من قسم «نبذة عني» أو من زر CV في قسم التواصل.",
+        ai_fb_cv: "السيرة الذاتية لعلي متاحة عند الطلب: راسله على {email}.",
         ai_fb_interests: "خارج البرمجة، يمارس علي **السباحة** و**كرة القدم** ويحب **السفر**.",
         ai_fb_soft: "علي دقيق وفضولي. نقاط قوته: **التواصل**، العمل ضمن **فرق متعددة التخصصات**، **التكيّف** و**تدبير الوقت**.",
         ai_fb_location: "يقيم علي في **فاس، المغرب**، حيث يتابع دراسته في ماستر IS2IA بمدرسة ESISA.",

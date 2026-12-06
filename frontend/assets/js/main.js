@@ -18,7 +18,6 @@
     const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-    const CV_URL = 'assets/docs/Ali-Echlouchi-CV.pdf?v=2';
     const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
     const API_URL = IS_LOCAL ? 'http://localhost:3001' : 'https://portfolio-ali-backend.onrender.com';
     // Assistant IA : false = réponses intégrées au site (aucun serveur requis).
@@ -1158,14 +1157,6 @@
             ['#contact', 'nav_contact', 'fa-paper-plane']
         ];
 
-        function downloadCV() {
-            const a = document.createElement('a');
-            a.href = CV_URL;
-            a.download = '';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        }
 
         function buildItems() {
             const langNames = { fr: 'Français', en: 'English', es: 'Español', ar: 'العربية' };
@@ -1177,7 +1168,6 @@
                 { group: 'cmd_actions', label: t('cmd_ai'), icon: 'fa-wand-magic-sparkles', run: () => AI.open() },
                 { group: 'cmd_actions', label: t('cmd_theme'), icon: 'fa-circle-half-stroke', run: toggleTheme },
                 { group: 'cmd_actions', label: t('cmd_email'), icon: 'fa-copy', hint: getEmail(), run: copyEmail },
-                { group: 'cmd_actions', label: t('cmd_cv'), icon: 'fa-file-arrow-down', hint: 'PDF', run: downloadCV },
                 { group: 'cmd_links', label: 'GitHub', icon: 'fa-github', brand: true, run: () => window.open('https://github.com/EchlouchiAli07', '_blank', 'noopener') },
                 { group: 'cmd_links', label: 'LinkedIn', icon: 'fa-linkedin-in', brand: true, run: () => window.open('https://linkedin.com/in/echlouchi-ali/', '_blank', 'noopener') },
                 ...Object.entries(langNames).map(([code, name]) => ({
