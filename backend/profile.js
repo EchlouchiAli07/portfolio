@@ -15,7 +15,7 @@ const PROFILE = `
 - Contact : chlouchiali3@gmail.com · +212 6 60 26 62 23 · LinkedIn linkedin.com/in/echlouchi-ali · GitHub github.com/EchlouchiAli07 · basé à Fès.
 
 # Expériences
-1. Stage en développement informatique (PFE) — NewDev Maroc, Fès (mai-juillet 2025), pour le CHU Hassan II de Fès.
+1. Stage en développement informatique (PFE) — CHU Hassan II de Fès (mai-juillet 2025).
    Plateforme web de gestion clinique : 5 espaces utilisateurs (administration, médecin, infirmier, accueil, patient), interface en 4 langues (arabe, français, anglais, tamazight).
    - Modèles prédictifs (Random Forest) : prévision des annulations de rendez-vous (testée sur un jeu public de 110 000 RDV) et du risque de dégradation clinique des patients, avec explication de chaque prédiction.
    - Pré-consultation multilingue : LLM pour structurer les symptômes, règles de détection d'urgence prioritaires sur l'IA.

@@ -1005,7 +1005,7 @@
 
         // Du plus précis au plus général : la première intention reconnue l'emporte.
         const intents = [
-            ['chu', /\bchu\b|h[oô]pital|hospital|clini|newdev|\bpfe\b|m[ée]dic|مستشفى|استشفائي|سريري/i],
+            ['chu', /\bchu\b|h[oô]pital|hospital|clini|\bpfe\b|m[ée]dic|مستشفى|استشفائي|سريري/i],
             ['bp', /business partners|\berp\b|chaussure|shoe|footwear|calzado|e-?commerce|أحذية|تجارة/i],
             ['energy', /energy|[ée]nerg|camembert|طاقة/i],
             ['iot', /\biot\b|smart ?city|mqtt|rabbitmq|capteur|sensor|sensores|إنترنت الأشياء|المدينة الذكية/i],
