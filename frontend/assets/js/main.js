@@ -23,6 +23,8 @@
     // Assistant IA : false = réponses intégrées au site (aucun serveur requis).
     // Passer à true une fois le backend (dossier backend/) déployé à l'adresse API_URL.
     const CHAT_API_ENABLED = false;
+    // Formulaire de contact : false = envoi direct via Formspree.
+    const CONTACT_API_ENABLED = false;
     const FORMSPREE_URL = 'https://formspree.io/f/xpqjqqgg';
 
     // L'adresse de contact vient du lien affiché dans la section Contact (source unique).
@@ -964,15 +966,17 @@
             label.textContent = t('form_sending') || 'Envoi…';
 
             let sent = false;
-            // 1. Backend (Gmail) ; 2. repli Formspree si le backend ne répond pas
-            try {
-                const r = await fetchWithTimeout(`${API_URL}/api/contact`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify(data)
-                }, 12000);
-                sent = r.ok;
-            } catch (err) { /* backend indisponible : on tente Formspree */ }
+            // 1. Backend (Gmail) s'il est déployé ; 2. Formspree
+            if (CONTACT_API_ENABLED) {
+                try {
+                    const r = await fetchWithTimeout(`${API_URL}/api/contact`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        body: JSON.stringify(data)
+                    }, 12000);
+                    sent = r.ok;
+                } catch (err) { /* backend indisponible : on tente Formspree */ }
+            }
 
             if (!sent) {
                 try {
@@ -1294,6 +1298,9 @@
             $('.cv__issuer', dlg).textContent = issuer;
             $('.cv__title', dlg).textContent = name;
             $('.cv__count', dlg).textContent = `${String(idx + 1).padStart(2, '0')} / ${String(links.length).padStart(2, '0')}`;
+            const verify = $('.cv__verify', dlg);
+            if (a.dataset.verify) { verify.href = a.dataset.verify; verify.hidden = false; }
+            else { verify.removeAttribute('href'); verify.hidden = true; }
             // Précharge les voisins pour une navigation instantanée
             [idx - 1, idx + 1].forEach(j => { new Image().src = links[(j + links.length) % links.length].getAttribute('href'); });
         }
@@ -1343,7 +1350,7 @@
                 else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + (rtl ? -1 : 1)); }
                 else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx + (rtl ? 1 : -1)); }
                 else if (e.key === 'Tab') {
-                    const f = $$('button', dlg);
+                    const f = $$('a[href]:not([hidden]), button', dlg);
                     const k = f.indexOf(document.activeElement);
                     e.preventDefault();
                     f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();

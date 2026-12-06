@@ -136,6 +136,7 @@ window.translations = {
         cv_close: "Fermer",
         cv_prev: "Certification précédente",
         cv_next: "Certification suivante",
+        cv_verify: "Vérifier",
         cert_iot: "Introduction à l'IoT",
 
         s_contact: "Contact",
@@ -328,6 +329,7 @@ window.translations = {
         cv_close: "Close",
         cv_prev: "Previous certification",
         cv_next: "Next certification",
+        cv_verify: "Verify",
         cert_iot: "Introduction to IoT",
 
         s_contact: "Contact",
@@ -520,6 +522,7 @@ window.translations = {
         cv_close: "Cerrar",
         cv_prev: "Certificación anterior",
         cv_next: "Certificación siguiente",
+        cv_verify: "Verificar",
         cert_iot: "Introducción al IoT",
 
         s_contact: "Contacto",
@@ -716,6 +719,7 @@ window.translations = {
         cv_close: "إغلاق",
         cv_prev: "الشهادة السابقة",
         cv_next: "الشهادة التالية",
+        cv_verify: "تحقّق",
         cert_iot: "مدخل إلى إنترنت الأشياء",
 
         s_contact: "تواصل",

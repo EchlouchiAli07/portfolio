@@ -31,13 +31,8 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Images et documents : cache d'une semaine
+# Images : cache d'une semaine
 [[headers]]
   for = "/assets/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/assets/docs/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"

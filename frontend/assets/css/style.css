@@ -2598,6 +2598,42 @@ ol {
     text-overflow: ellipsis;
 }
 
+.cv__verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.cv__verify i {
+    color: var(--accent);
+    transition: color 0.3s;
+}
+
+.cv__verify:hover,
+.cv__verify:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.cv__verify:hover i,
+.cv__verify:focus-visible i {
+    color: inherit;
+}
+
+.cv__verify[hidden] {
+    display: none;
+}
+
 .cv__count {
     color: var(--muted);
     font-size: 0.75rem;

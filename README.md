@@ -35,13 +35,13 @@ Sans clé, le widget fonctionne quand même avec des réponses courtes intégré
 portfolio_orig/
 ├── frontend/                     # Site statique publié par Netlify
 │   ├── index.html                # Page unique
-│   ├── robots.txt
+│   ├── 404.html                  # Page d'erreur
+│   ├── robots.txt · sitemap.xml · manifest.webmanifest
 │   └── assets/
 │       ├── css/style.css         # Design system (tokens, thèmes, responsive)
 │       ├── js/main.js            # Animations, palette ⌘K, assistant IA, formulaire
 │       ├── js/translations.js    # Textes FR / EN / ES / AR
-│       ├── img/                  # Portrait (WebP + JPEG), image de partage, logos/
-│       └── docs/                 # CV + certifications/ (PDF)
+│       └── img/                  # Portrait, image de partage, logos/, certs/ (aperçus), icons/
 ├── backend/                      # API Node.js (contact + assistant IA)
 │   ├── server.js                 # Routes /api/contact et /api/chat
 │   ├── profile.js                # Ce que l'assistant IA sait du parcours
@@ -78,7 +78,7 @@ Le site appelle automatiquement `http://localhost:3001` en local et l'API Render
 
 - Textes : `frontend/assets/js/translations.js` (chaque clé existe dans les 4 langues) et `frontend/index.html`.
 - Couleurs et typographies : variables en haut de `frontend/assets/css/style.css` (`--accent`, `--bg`, …).
-- Nouveau CV ou certificat : déposer le PDF dans `frontend/assets/docs/` et mettre le lien à jour dans `index.html`.
+- Nouveau certificat : exporter la 1re page en image WebP dans `frontend/assets/img/certs/`, puis ajouter une ligne `data-cert` (avec `data-verify` si un lien de vérification existe) dans la section Certifications de `index.html`.
 - Assistant IA : mettre `backend/profile.js` à jour en même temps que le site.
 
 ## 📄 Licence
